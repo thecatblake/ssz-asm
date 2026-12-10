@@ -7,3 +7,4 @@ public import SszAsm.Sha256.Spec
 import SszAsm.Sha256.HashPairEval
 public import SszAsm.Sha256.Block
 public import SszAsm.Sha256.HashPair
+import SszAsm.Audit
