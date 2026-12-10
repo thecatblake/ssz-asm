@@ -47,7 +47,7 @@ theorem stretch_load (s : MachineData) (d0 d1 d2 d3 : BitVec 128)
     (h1 : Loads16 s.dmem (s.regs.rsi.toBitVec + 16#64) d1)
     (h2 : Loads16 s.dmem (s.regs.rsi.toBitVec + 32#64) d2)
     (h3 : Loads16 s.dmem (s.regs.rsi.toBitVec + 48#64) d3) :
-    Stretch 7 17 (loadFn d0 d1 d2 d3) s := by
+    Stretch 6 17 (loadFn d0 d1 d2 d3) s := by
   sym => kstep 3; tactic =>
   refine all_loadAvx_of h0 (by simp) ?_
   sym => kstep 2; tactic =>

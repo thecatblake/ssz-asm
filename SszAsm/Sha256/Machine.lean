@@ -59,6 +59,15 @@ theorem all_loadAvx_of {s : MachineData} {addr addr' : BitVec 64} {v : BitVec 12
   subst ha
   exact Effects.All_loadAvx (by simp) hi hk
 
+theorem all_storeAvx_of {s : MachineData} {addr addr' : BitVec 64} {v : BitVec 128}
+    {ret : MachineData → Effects} {post : MachineState → Prop} (bs : List UInt8)
+    (R : Mem 64 → Prop) (h : s.dmem =⋆ Eq (bs.At addr') ⋆ R) (hl : bs.length = 16)
+    (ha : addr = addr')
+    (hk : (ret { s with dmem := Mem.storeInt s.dmem addr' 16 v.toInt }).All post) :
+    (s.storeAvx (w := .W128) addr v ret false).All post := by
+  subst ha
+  exact Effects.All_storeAvx (w := .W128) (by simp) (Mem.loadInt_sep bs _ 16 R _ h hl (by decide)) hk
+
 open SszAsm.Sha256 (View)
 
 /-- The registers `ssz_hash_pair` computes with, as XMM values. -/

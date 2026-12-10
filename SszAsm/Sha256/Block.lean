@@ -49,7 +49,7 @@ theorem StretchP.trans {a b c : Nat} {Q R : View → Prop} {s : MachineData}
   exact .done _ ⟨g1, g2.trans hr, g3.trans hm, g4.trans hd, g5⟩
 
 /-- The round constants, four to a vector, are readable at `a`. -/
-def KLoaded (m : Mem 64) (a : BitVec 64) : Prop :=
+@[expose] def KLoaded (m : Mem 64) (a : BitVec 64) : Prop :=
   ∀ g, g < 16 → Loads16 m (a + BitVec.ofNat 64 (16 * g)) (w4 K (4 * g))
 
 /-- One pass through the loop body, up to the pointer update at its end. -/
@@ -61,7 +61,7 @@ theorem block (s : MachineData) (h : Hash) (d0 d1 d2 d3 : BitVec 128)
     (hK : KLoaded s.dmem s.regs.rax.toBitVec)
     (hx1 : (view s).x1 = packABEF h) (hx2 : (view s).x2 = packCDGH h)
     (hx8 : (view s).x8 = bswapMask) :
-    StretchP 7 159 (fun v => v.x1 = packABEF (compress h (msgWords d0 d1 d2 d3)) ∧
+    StretchP 6 159 (fun v => v.x1 = packABEF (compress h (msgWords d0 d1 d2 d3)) ∧
       v.x2 = packCDGH (compress h (msgWords d0 d1 d2 d3)) ∧ v.x8 = bswapMask) s := by
   refine StretchP.trans (Q := PInv (schedule (msgWords d0 d1 d2 d3)) h 0)
     ((stretch_load s d0 d1 d2 d3 h0 h1 h2 h3).toP (PInv.init h d0 d1 d2 d3 _ hx1 hx2 hx8)) ?_

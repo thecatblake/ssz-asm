@@ -13,7 +13,7 @@ lane by lane.
 
 set_option linter.unusedSimpArgs false
 
-public section
+@[expose] public section
 
 namespace SszAsm.Lanes
 
