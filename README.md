@@ -46,7 +46,9 @@ take the portable path for hashing. What has been done instead:
 Neither says anything about whether a real CPU agrees with Kraken's model of the SHA
 instructions. The CI job runs the Rust tests on x86-64 Linux and prints which path was taken
 (`hash_pair backend: ShaNi` or `Portable`); only a run that prints `ShaNi` has exercised the
-routine on hardware.
+routine on hardware. The CI run for commit `dcc934c` did: its GitHub-hosted runner reported SHA-NI,
+printed `hash_pair backend: ShaNi`, and all nine tests passed. Hosted runners are not guaranteed
+to keep that CPU feature, so check the log of the run you care about.
 
 ## The Kraken dependency
 
