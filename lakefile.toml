@@ -1,0 +1,16 @@
+name = "ssz-asm"
+version = "0.1.0"
+defaultTargets = ["SszAsm"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Kraken is an upstream dependency pinned to an exact commit. It is never vendored or forked.
+[[require]]
+name = "Kraken"
+git = "https://github.com/AeneasVerif/kraken"
+rev = "5b3a3cbd64f6c92453759f731212aab6b17618cb"
+
+[[lean_lib]]
+name = "SszAsm"

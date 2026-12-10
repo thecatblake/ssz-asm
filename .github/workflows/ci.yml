@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lean:
+    name: Lean proofs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build (checks every proof and runs the Kraken evaluation tests)
+        run: lake build
+      - name: Reject sorry, admit, native_decide and new axioms in the sources
+        run: |
+          ! grep -rnE '\b(sorry|admit|native_decide|bv_decide)\b|^\s*axiom\b' SszAsm SszAsm.lean
+
+  rust:
+    name: Rust tests (x86-64)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: CPU features
+        run: |
+          if grep -qw sha_ni /proc/cpuinfo; then
+            echo "This runner has SHA-NI: ssz_hash_pair.S runs on real hardware."
+          else
+            echo "This runner has no SHA-NI: hash_pair uses the portable fallback."
+          fi
+      - name: Test (assembly where the CPU allows)
+        run: cargo test -- --nocapture
+      - name: Test (portable only)
+        run: cargo test --features force-portable -- --nocapture

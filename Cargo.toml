@@ -1,0 +1,14 @@
+[package]
+name = "ssz-asm"
+version = "0.1.0"
+edition = "2021"
+description = "SSZ merkleization primitives in formally verified x86-64 assembly, with a portable fallback"
+publish = false
+include = ["src/**", "asm/**", "tests/**", "README.md"]
+
+[features]
+# Never use the assembly routines, even on x86-64.
+force-portable = []
+
+[dependencies]
+sha2 = "0.10"
