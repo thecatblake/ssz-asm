@@ -18,17 +18,22 @@ ssz_hash_pair:
 Lssz_hash_pair_block:
   movdqa %xmm1, %xmm9
   movdqa %xmm2, %xmm10
-  # rounds 0-3
+  # the sixteen message words, big-endian
   movdqu 0(%rsi), %xmm3
   pshufb %xmm8, %xmm3
+  movdqu 16(%rsi), %xmm4
+  pshufb %xmm8, %xmm4
+  movdqu 32(%rsi), %xmm5
+  pshufb %xmm8, %xmm5
+  movdqu 48(%rsi), %xmm6
+  pshufb %xmm8, %xmm6
+  # rounds 0-3
   movdqu 0(%rax), %xmm0
   paddd %xmm3, %xmm0
   sha256rnds2 %xmm1, %xmm2
   pshufd $0x0E, %xmm0, %xmm0
   sha256rnds2 %xmm2, %xmm1
   # rounds 4-7
-  movdqu 16(%rsi), %xmm4
-  pshufb %xmm8, %xmm4
   movdqu 16(%rax), %xmm0
   paddd %xmm4, %xmm0
   sha256rnds2 %xmm1, %xmm2
@@ -36,8 +41,6 @@ Lssz_hash_pair_block:
   sha256rnds2 %xmm2, %xmm1
   sha256msg1 %xmm4, %xmm3
   # rounds 8-11
-  movdqu 32(%rsi), %xmm5
-  pshufb %xmm8, %xmm5
   movdqu 32(%rax), %xmm0
   paddd %xmm5, %xmm0
   sha256rnds2 %xmm1, %xmm2
@@ -45,8 +48,6 @@ Lssz_hash_pair_block:
   sha256rnds2 %xmm2, %xmm1
   sha256msg1 %xmm5, %xmm4
   # rounds 12-15
-  movdqu 48(%rsi), %xmm6
-  pshufb %xmm8, %xmm6
   movdqu 48(%rax), %xmm0
   paddd %xmm6, %xmm0
   sha256rnds2 %xmm1, %xmm2
