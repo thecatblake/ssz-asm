@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: proofs, assembly identity, differential test
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache .lake
+        uses: actions/cache@v4
+        with:
+          path: .lake
+          key: lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+
+      - name: Dependencies are the pinned commits
+        run: |
+          grep -q '937f8053c5845f393790db13f0a13c3fc7f6b770' lake-manifest.json   # EthLib
+          grep -q '0ed346cb96b11324208bfecc55392edd8e5a25c7' lake-manifest.json   # Kraken
+
+      - name: Prebuilt mathlib
+        run: lake exe cache get
+
+      - name: lake build (checks every proof and the axiom audit)
+        run: lake build
+
+      - name: No sorry, no axiom; asm/ssz.s is the verified program
+        run: make check
+
+      - name: Test vectors from EthLib
+        run: make vectors
+
+      - name: Differential test on this machine's CPU
+        id: native
+        run: |
+          grep -m1 'model name' /proc/cpuinfo
+          if grep -qw sha_ni /proc/cpuinfo; then
+            make test
+            echo "ran=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::this runner's CPU has no SHA-NI; falling back to qemu"
+            echo "ran=no" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Differential test under qemu (only if the CPU has no SHA-NI)
+        if: steps.native.outputs.ran == 'no'
+        run: |
+          sudo apt-get update && sudo apt-get install -y qemu-user
+          rm -f build/difftest
+          make test-qemu

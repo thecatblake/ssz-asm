@@ -1,5 +1,13 @@
 import SszAsm.Common
 import SszAsm.Spec
+import SszAsm.SpecRoot
 import SszAsm.Copy
+import SszAsm.CopyRoot
 import SszAsm.Serialize
 import SszAsm.Deserialize
+import SszAsm.DeserializeSmall
+import SszAsm.RootLeaf
+import SszAsm.Sha.Pair
+import SszAsm.Root
+import SszAsm.Lib
+import SszAsm.Axioms
