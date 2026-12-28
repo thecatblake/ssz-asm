@@ -1,5 +1,4 @@
-import SszAsm.Lib
-import Kraken.X64.PrintATT
+import SszAsm.Source
 import Kraken.X64.Parser
 
 /-!

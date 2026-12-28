@@ -10,4 +10,5 @@ import SszAsm.RootLeaf
 import SszAsm.Sha.Pair
 import SszAsm.Root
 import SszAsm.Lib
+import SszAsm.Source
 import SszAsm.Axioms

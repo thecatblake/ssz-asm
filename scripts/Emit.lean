@@ -1,5 +1,4 @@
-import SszAsm.Lib
-import Kraken.X64.PrintATT
+import SszAsm.Source
 
 /-!
 # Printing the verified program
@@ -23,6 +22,6 @@ def main : IO Unit := do
     IO.println s!".globl {e}"
     IO.println s!".type {e}, @function"
   IO.println "# BEGIN verified program: Kraken.X64.toATT SszAsm.Lib.lib"
-  IO.println (Kraken.X64.toATT lib)
+  IO.println source
   IO.println "# END verified program"
   IO.println ".section .note.GNU-stack,\"\",@progbits"
