@@ -1,0 +1,20 @@
+name = "SszAsm"
+version = "0.1.0"
+defaultTargets = ["SszAsm"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "EthLib"
+git = "https://github.com/ethereum/EthLib.git"
+rev = "937f8053c5845f393790db13f0a13c3fc7f6b770"
+
+[[require]]
+name = "Kraken"
+git = "https://github.com/AeneasVerif/kraken.git"
+rev = "0ed346cb96b11324208bfecc55392edd8e5a25c7"
+
+[[lean_lib]]
+name = "SszAsm"
