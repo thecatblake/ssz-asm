@@ -36,7 +36,15 @@ jobs:
         run: lake exe cache get
 
       - name: lake build (checks every proof and the axiom audit)
-        run: lake build
+        # The symbolic-execution tactics trace every step; keep the log readable.
+        run: |
+          if lake build > lake-build.log 2>&1; then
+            tail -n 1 lake-build.log
+          else
+            grep -n -B2 -A30 'error' lake-build.log | head -n 400
+            exit 1
+          fi
+          grep -c 'Built SszAsm' lake-build.log | xargs echo "SszAsm modules built in this run:"
 
       - name: No sorry, no axiom; asm/ssz.s is the verified program
         run: make check
