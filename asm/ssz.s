@@ -43,8 +43,14 @@
 .type ssz_hash_tree_root_bytes32, @function
 .globl ssz_hash_tree_root_checkpoint
 .type ssz_hash_tree_root_checkpoint, @function
+.globl ssz_mix_in_length
+.type ssz_mix_in_length, @function
+.globl ssz_hash_tree_root_bytes
+.type ssz_hash_tree_root_bytes, @function
 .globl ssz_deserialize_bytes
 .type ssz_deserialize_bytes, @function
+.globl ssz_deserialize_bytelist
+.type ssz_deserialize_bytelist, @function
 .globl ssz_merkleize
 .type ssz_merkleize, @function
 .globl ssz_zero
@@ -901,9 +907,70 @@ punpcklqdq %xmm1, %xmm2
 pshufb %xmm11, %xmm2
 movdqu %xmm2, 16(%rdi)
 ret
+ssz_mix_in_length:
+pushq %rbx
+pushq %r12
+pushq %r13
+movq %rdi, %rbx
+movq %rsi, %r12
+movq %rdx, %r13
+movq %r12, %rdi
+addq $32, %rdi
+movq $32, %rsi
+call ssz_zero
+movq %r13, 32(%r12)
+movq %rbx, %rdi
+movq %r12, %rsi
+call ssz_hash_pair
+popq %r13
+popq %r12
+popq %rbx
+ret
+ssz_hash_tree_root_bytes:
+pushq %rbx
+pushq %rbp
+pushq %r12
+pushq %r13
+pushq %r14
+pushq %r15
+pushq %rdi
+movq %rdi, %rbx
+movq %rsi, %rbp
+movq %rdx, %r12
+movq %rcx, %r13
+movq %r8, %r14
+movq %r9, %r15
+movq %r13, %rdi
+addq $64, %rdi
+movq %r14, %rsi
+shlq $5, %rsi
+call ssz_zero
+movq %r13, %rdi
+addq $64, %rdi
+movq %rbp, %rsi
+movq %r12, %rdx
+call ssz_serialize_bytes
+movq %r13, %rdi
+movq %r14, %rsi
+movq %r15, %rdx
+call ssz_merkleize
+movq %rbx, %rdi
+movq %r13, %rsi
+addq $64, %rsi
+movq $32, %rdx
+call ssz_serialize_bytes
+popq %rcx
+popq %r15
+popq %r14
+popq %r13
+popq %r12
+popq %rbp
+popq %rbx
+ret
 ssz_deserialize_bytes:
 cmpq %rcx, %rdx
 jne ssz_deserialize_bytes_bad
+ssz_deserialize_bytes_copy:
 subq $8, %rsp
 call ssz_serialize_bytes
 addq $8, %rsp
@@ -912,6 +979,10 @@ ret
 ssz_deserialize_bytes_bad:
 movq $1, %rax
 ret
+ssz_deserialize_bytelist:
+cmpq %rcx, %rdx
+ja ssz_deserialize_bytes_bad
+jmp ssz_deserialize_bytes_copy
 ssz_merkleize:
 pushq %rbx
 pushq %r12

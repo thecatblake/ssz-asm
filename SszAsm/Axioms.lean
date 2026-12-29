@@ -154,3 +154,35 @@ Every top-level theorem must depend on nothing but Lean's three standard axioms.
 /-- info: 'SszAsm.Lib.deserialize_uintN' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms SszAsm.Lib.deserialize_uintN
+
+/-- info: 'SszAsm.Lib.deserialize_bytelist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SszAsm.Lib.deserialize_bytelist
+
+/-- info: 'SszAsm.Lib.deserialize_byteList' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SszAsm.Lib.deserialize_byteList
+
+/-- info: 'SszAsm.Lib.hash_tree_root_bytes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SszAsm.Lib.hash_tree_root_bytes
+
+/-- info: 'SszAsm.Lib.hash_tree_root_packed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SszAsm.Lib.hash_tree_root_packed
+
+/-- info: 'SszAsm.Lib.hash_tree_root_byteVector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SszAsm.Lib.hash_tree_root_byteVector
+
+/-- info: 'SszAsm.Lib.hash_tree_root_uintN' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SszAsm.Lib.hash_tree_root_uintN
+
+/-- info: 'SszAsm.Lib.mix_in_length' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SszAsm.Lib.mix_in_length
+
+/-- info: 'SszAsm.Lib.hash_tree_root_byteList' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SszAsm.Lib.hash_tree_root_byteList

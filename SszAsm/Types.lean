@@ -68,3 +68,25 @@ theorem deserialize_uintN {w : Nat} {data : ByteArray} (hw : (Ssz.Desc.uint w).w
   rw [serialize_uint hlt, henc]
 
 end SszAsm
+
+namespace SszAsm
+
+/-- A byte list accepts the inputs within its limit, as themselves. -/
+theorem deserialize_byteList {limit : Nat} {data : ByteArray} (hn : data.size < 2 ^ 32)
+    (h : data.size ≤ limit) : Ssz.deserialize (.byteList limit) data = .ok (.bytes data) := by
+  have h1 : ¬ data.size ≥ 2 ^ (8 * Ssz.bytesPerOffset) := by
+    simp [Ssz.bytesPerOffset]; omega
+  have h2 : ¬ data.size > limit := by omega
+  unfold Ssz.deserialize
+  simp [h1, h2, bind, Except.bind, pure, Except.pure]
+  try rfl
+
+/-- A byte list refuses every input over its limit. -/
+theorem deserialize_byteList_error {limit : Nat} {data : ByteArray} (h : limit < data.size) :
+    ∃ e, Ssz.deserialize (.byteList limit) data = .error e := by
+  unfold Ssz.deserialize
+  by_cases h1 : data.size ≥ 2 ^ (8 * Ssz.bytesPerOffset)
+  · exact ⟨_, by simp [h1, bind, Except.bind, throw, throwThe, MonadExceptOf.throw]; rfl⟩
+  · exact ⟨_, by simp [h1, h, bind, Except.bind, throw, throwThe, MonadExceptOf.throw]; rfl⟩
+
+end SszAsm

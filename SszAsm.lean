@@ -18,6 +18,9 @@ import SszAsm.Merkle.Proc
 import SszAsm.Merkle.Walk
 import SszAsm.Merkle.Spec
 import SszAsm.DeserializeBytes
+import SszAsm.RootBytes
+import SszAsm.MixIn
+import SszAsm.Pack
 import SszAsm.Lib
 import SszAsm.Source
 import SszAsm.Axioms

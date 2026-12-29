@@ -67,11 +67,29 @@ static uint64_t reg_of(const struct type *t, const uint8_t *repr) {
   return v;
 }
 
-/* The root of a type of any size, from the bytes of its nodes: pack them into whole nodes
- * (at least one), merkleize to the depth of the capacity, and mix in the length of a list.
- * Every step that touches the data is a verified procedure. */
+/* The root of a type of any size, from the bytes of its nodes: one call packs them into
+ * whole nodes (at least one) and merkleizes to the depth of the capacity; a second call
+ * mixes in the length of a list. */
 static void root_of_nodes(uint8_t out[32], const uint8_t *data, size_t n, size_t capacity,
                           int mix, uint64_t length) {
+  static uint8_t work[64 + MAXLEN + 64 + 32];
+  uint8_t pair[64];
+  size_t count = (n + 31) / 32, depth = 0;
+  if (count == 0) count = 1;
+  while (((size_t)1 << depth) < capacity) depth++;
+  memset(work, 0xcc, sizeof work);
+  memset(pair, 0xcc, sizeof pair);
+  if (!mix) {
+    ssz_hash_tree_root_bytes(out, data, n, work, count, depth);
+    return;
+  }
+  ssz_hash_tree_root_bytes(pair, data, n, work, count, depth);
+  ssz_mix_in_length(out, pair, length);
+}
+
+/* The same root from the building blocks, each step a verified procedure. */
+static void root_of_nodes_steps(uint8_t out[32], const uint8_t *data, size_t n,
+                                size_t capacity, int mix, uint64_t length) {
   static uint8_t work[64 + MAXLEN + 64 + 32];
   uint8_t pair[64];
   size_t count = (n + 31) / 32, depth = 0;
@@ -145,6 +163,10 @@ int main(int argc, char **argv) {
       unhex(w5, want);
       root_of_nodes(o, in, m, strtoull(w3, NULL, 10), mix, mix ? strtoull(w4, NULL, 10) : 0);
       if (!buf_ok(&out, want, 32)) fail(line, "root");
+      o = buf_init(&out);
+      root_of_nodes_steps(o, in, m, strtoull(w3, NULL, 10), mix,
+                          mix ? strtoull(w4, NULL, 10) : 0);
+      if (!buf_ok(&out, want, 32)) fail(line, "root from the building blocks");
     } else if (strcmp(op, "dfix") == 0) {
       int k = sscanf(line, "%*s %*s %399s %399s %399s %399s", w2, w3, w4, w5);
       if (k < 3) { fprintf(stderr, "bad dfix line\n"); return 2; }
@@ -155,6 +177,20 @@ int main(int argc, char **argv) {
         size_t m = k == 4 ? unhex(w5, want) : 0;
         if (got != 0) fail(line, "rejected a valid encoding");
         else if (m != size || !buf_ok(&out, want, m)) fail(line, "value");
+      } else {
+        if (got != 1) fail(line, "accepted an invalid encoding");
+        else if (!buf_ok(&out, want, 0)) fail(line, "wrote on failure");
+      }
+    } else if (strcmp(op, "dlist") == 0) {
+      int k = sscanf(line, "%*s %*s %399s %399s %399s %399s", w2, w3, w4, w5);
+      if (k < 3) { fprintf(stderr, "bad dlist line\n"); return 2; }
+      size_t len = unhex(w2, in);
+      size_t limit = strtoull(w3, NULL, 10);
+      int got = ssz_deserialize_bytelist(o, in, len, limit);
+      if (strcmp(w4, "ok") == 0) {
+        size_t m = k == 4 ? unhex(w5, want) : 0;
+        if (got != 0) fail(line, "rejected a valid encoding");
+        else if (m != len || !buf_ok(&out, want, m)) fail(line, "value");
       } else {
         if (got != 1) fail(line, "accepted an invalid encoding");
         else if (!buf_ok(&out, want, 0)) fail(line, "wrote on failure");

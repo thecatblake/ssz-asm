@@ -6,6 +6,8 @@ import SszAsm.Root
 import SszAsm.Merkle.Spec
 import SszAsm.Types
 import SszAsm.DeserializeBytes
+import SszAsm.MixIn
+import SszAsm.Pack
 
 /-!
 # The library
@@ -44,7 +46,7 @@ def lib : Program :=
   Copy.ssz_deserialize_checkpoint ++
   RootLeaf.uint8 ++ RootLeaf.uint16 ++ RootLeaf.uint32 ++ RootLeaf.uint64 ++ RootLeaf.bool ++
   CopyRoot.ssz_hash_tree_root_bytes32 ++ Root.checkpoint ++
-  DeserializeBytes.deser ++ Merkle.merkleize ++ Zero.zero ++ Bytes.copy ++ Sha.hashPair
+  MixIn.mix ++ RootBytes.root ++ DeserializeBytes.deser ++ Merkle.merkleize ++ Zero.zero ++ Bytes.copy ++ Sha.hashPair
 
 /-- The entry points, exported as global symbols by `scripts/Emit.lean`. -/
 def entries : List String :=
@@ -55,7 +57,8 @@ def entries : List String :=
    "ssz_deserialize_checkpoint",
    "ssz_hash_tree_root_uint8", "ssz_hash_tree_root_uint16", "ssz_hash_tree_root_uint32",
    "ssz_hash_tree_root_uint64", "ssz_hash_tree_root_bool", "ssz_hash_tree_root_bytes32",
-   "ssz_hash_tree_root_checkpoint", "ssz_deserialize_bytes", "ssz_merkleize", "ssz_zero",
+   "ssz_hash_tree_root_checkpoint", "ssz_mix_in_length", "ssz_hash_tree_root_bytes",
+   "ssz_deserialize_bytes", "ssz_deserialize_bytelist", "ssz_merkleize", "ssz_zero",
    "ssz_serialize_bytes",
    "ssz_hash_pair"]
 
@@ -547,6 +550,61 @@ theorem deserialize_uintN [WellFormedLayout lib] (width : Nat) (hw : width = 16 
       obtain ⟨n, _, hd, _⟩ := _root_.SszAsm.deserialize_uintN (uint_wellFormed hw) h
       exact ⟨_, hd⟩) out inp old data R ra
 
+/-- `int ssz_deserialize_bytelist(uint8_t *out, const uint8_t *in, size_t len, size_t limit)`:
+returns 0 and copies the input to the front of the `limit`-byte output buffer when
+`len ≤ limit`; returns 1 and writes nothing otherwise. -/
+theorem deserialize_bytelist [WellFormedLayout lib] (out inp : BitVec 64) (old src : List UInt8)
+    (limit : Nat) (R : Mem 64 → Prop) (ra : Int64) :
+    CallSpec lib (some "ssz_deserialize_bytelist") ra
+      (fun t =>
+        SysV.Call 16 (Eq (old.At out) ⋆ (Eq (src.At inp) ⋆ R)) ra t ∧
+        t.regs.rdi.toBitVec = out ∧ t.regs.rsi.toBitVec = inp ∧
+        t.regs.rdx.toNat = src.length ∧ t.regs.rcx.toNat = limit ∧ old.length = limit)
+      (fun t s =>
+        if src.length ≤ limit then
+          SysV.Ret 16 (Eq ((src ++ old.drop src.length).At out) ⋆ (Eq (src.At inp) ⋆ R)) ra t s ∧
+            s.regs.rax.toNat = 0
+        else
+          SysV.Ret 16 (Eq (old.At out) ⋆ (Eq (src.At inp) ⋆ R)) ra t s ∧
+            s.regs.rax.toNat = 1) :=
+  CallSpec.of_slice (DeserializeBytes.bytelist_spec out inp old src limit R ra)
+
+/-- `ByteList[limit]`: `ssz_deserialize_bytelist(out, in, len, limit)` is `Ssz.deserialize`.
+The value is its `len` bytes at the front of the output buffer; the caller keeps `len` as its
+length. Inputs of `2^32` bytes or more, which no offset can describe, are excluded. -/
+theorem deserialize_byteList [WellFormedLayout lib] (limit : Nat)
+    (out inp : BitVec 64) (old : List UInt8) (data : ByteArray) (hn : data.size < 2 ^ 32)
+    (R : Mem 64 → Prop) (ra : Int64) :
+    CallSpec lib (some "ssz_deserialize_bytelist") ra
+      (fun t =>
+        SysV.Call 16 (Eq (old.At out) ⋆ (Eq (data.data.toList.At inp) ⋆ R)) ra t ∧
+        t.regs.rdi.toBitVec = out ∧ t.regs.rsi.toBitVec = inp ∧
+        t.regs.rdx.toNat = data.size ∧ t.regs.rcx.toNat = limit ∧ old.length = limit)
+      (fun t s =>
+        match Ssz.deserialize (.byteList limit) data with
+        | .ok value => ∃ bytes : ByteArray, value = .bytes bytes ∧
+            SysV.Ret 16 (Eq ((bytes.data.toList ++ old.drop bytes.size).At out) ⋆
+              (Eq (data.data.toList.At inp) ⋆ R)) ra t s ∧
+            s.regs.rax.toNat = 0
+        | .error _ =>
+            SysV.Ret 16 (Eq (old.At out) ⋆ (Eq (data.data.toList.At inp) ⋆ R)) ra t s ∧
+            s.regs.rax.toNat = 1) := by
+  have hlen : data.data.toList.length = data.size := Array.length_toList
+  refine callSpec_conseq (deserialize_bytelist out inp old data.data.toList limit R ra)
+    (fun _ ⟨hcall, hrdi, hrsi, hrdx, hrcx, hold⟩ => ⟨hcall, hrdi, hrsi, hlen ▸ hrdx, hrcx, hold⟩)
+    ?_
+  intro t s _ hp
+  rw [hlen] at hp
+  by_cases hle : data.size ≤ limit
+  · rw [if_pos hle] at hp
+    rw [_root_.SszAsm.deserialize_byteList hn hle]
+    exact ⟨data, rfl, hp⟩
+  · rw [if_neg hle] at hp
+    obtain ⟨e, he⟩ := _root_.SszAsm.deserialize_byteList_error (limit := limit) (data := data)
+      (by omega)
+    rw [he]
+    exact hp
+
 /-- `void ssz_zero(uint8_t *out, size_t n)`: `n` zero bytes, the padding of the last node. -/
 theorem zero [WellFormedLayout lib] (out : BitVec 64) (dst : List UInt8) (n : Nat)
     (R : Mem 64 → Prop) (ra : Int64) :
@@ -617,5 +675,191 @@ theorem merkleize_empty (capacity : Nat) :
     · rw [Nat.max_eq_left h]
   rw [Merkle.merkleize_some _ _ (by simp), Merkle.merkleize_some _ _ (by simp; omega),
     Merkle.subtreeAt_zeroChunk, hd]
+
+/-! ## Roots of values held as bytes
+
+`ssz_hash_tree_root_bytes` packs the bytes into nodes and merkleizes them; `ssz_mix_in_length`
+mixes a length into a root.  No glue is left to the caller for a byte vector, a wide integer
+or a byte list. -/
+
+/-- `void ssz_hash_tree_root_bytes(uint8_t *out, const uint8_t *in, size_t len, uint8_t *work,
+size_t count, size_t depth)`: for nodes whose bytes are the input followed by zeros, the
+procedure writes to `out` the root of the tree of the given depth over them. -/
+theorem hash_tree_root_bytes [WellFormedLayout lib] (out inp work : BitVec 64)
+    (dst src buf : List UInt8) (chunks : Array ByteArray) (depth : Nat) (R : Mem 64 → Prop)
+    (ra : Int64) (hcs : Merkle.All32 chunks.toList) (hn : 1 ≤ chunks.size)
+    (hsrc : src.length ≤ 32 * chunks.size)
+    (hflat : Merkle.flat chunks.toList =
+      src ++ List.replicate (32 * chunks.size - src.length) 0)
+    (hbuf : 64 + 32 * (chunks.size + 1) ≤ buf.length) (hl : buf.length < 2 ^ 64) :
+    CallSpec lib (some "ssz_hash_tree_root_bytes") ra
+      (fun t =>
+        SysV.Call 112 (Eq (dst.At out) ⋆ (Eq (src.At inp) ⋆ (Eq (buf.At work) ⋆ R))) ra t ∧
+        t.regs.rdi.toBitVec = out ∧ t.regs.rsi.toBitVec = inp ∧
+        t.regs.rdx.toNat = src.length ∧ t.regs.rcx.toBitVec = work ∧
+        t.regs.r8.toNat = chunks.size ∧ t.regs.r9.toNat = depth ∧ dst.length = 32)
+      (fun t s => ∃ buf' : List UInt8, buf'.length = buf.length ∧
+        SysV.Ret 112 (Eq ((Ssz.subtreeAt chunks depth 0).data.toList.At out) ⋆
+          (Eq (src.At inp) ⋆ (Eq (buf'.At work) ⋆ R))) ra t s) := by
+  refine callSpec_conseq
+    (CallSpec.of_slice (RootBytes.root_spec out inp work dst src buf chunks.size depth R ra hn
+      hsrc hbuf hl)) (fun _ h => h) ?_
+  intro t s _ hret
+  refine ⟨RootBytes.final buf src chunks.size depth,
+    RootBytes.final_length buf src chunks.size depth hn hsrc hbuf, ?_⟩
+  have hroot := Merkle.laid_root buf src chunks depth hcs hn hsrc hflat hbuf
+  rw [show Merkle.slice (RootBytes.final buf src chunks.size depth) 64 32 =
+    (Ssz.subtreeAt chunks depth 0).data.toList from hroot] at hret
+  exact hret
+
+/-- The root of the bounded tree over the packed bytes of `data`, as the specification
+computes it: `count` is the number of nodes the bytes fill (1 for no bytes) and `depth` the
+depth of the capacity. -/
+theorem hash_tree_root_packed [WellFormedLayout lib] (out inp work : BitVec 64)
+    (dst buf : List UInt8) (data : ByteArray) (capacity : Nat) (R : Mem 64 → Prop)
+    (ra : Int64) (hcap : (Ssz.packBytes data).size ≤ capacity)
+    (hbuf : 64 + 32 * (max 1 (Ssz.packBytes data).size + 1) ≤ buf.length)
+    (hl : buf.length < 2 ^ 64) :
+    CallSpec lib (some "ssz_hash_tree_root_bytes") ra
+      (fun t =>
+        SysV.Call 112 (Eq (dst.At out) ⋆ (Eq (data.data.toList.At inp) ⋆
+          (Eq (buf.At work) ⋆ R))) ra t ∧
+        t.regs.rdi.toBitVec = out ∧ t.regs.rsi.toBitVec = inp ∧
+        t.regs.rdx.toNat = data.size ∧ t.regs.rcx.toBitVec = work ∧
+        t.regs.r8.toNat = max 1 (Ssz.packBytes data).size ∧
+        t.regs.r9.toNat = Ssz.depthFor capacity ∧ dst.length = 32)
+      (fun t s => ∃ (root : ByteArray) (buf' : List UInt8),
+        Ssz.merkleizeBoundedUnchecked (Ssz.packBytes data) (some capacity) = .ok root ∧
+        buf'.length = buf.length ∧
+        SysV.Ret 112 (Eq (root.data.toList.At out) ⋆
+          (Eq (data.data.toList.At inp) ⋆ (Eq (buf'.At work) ⋆ R))) ra t s) := by
+  have hlen : data.data.toList.length = data.size := Array.length_toList
+  have hle := Merkle.size_le_packBytes data
+  by_cases h0 : (Ssz.packBytes data).size = 0
+  · have hpk : Ssz.packBytes data = #[] := Array.eq_empty_of_size_eq_zero h0
+    have hnil : data.data.toList = [] := List.eq_nil_of_length_eq_zero (by rw [hlen]; omega)
+    have hmax : max 1 (Ssz.packBytes data).size = (#[Ssz.zeroChunk] : Array ByteArray).size := by
+      rw [h0]; rfl
+    rw [hmax] at hbuf ⊢
+    refine callSpec_conseq (hash_tree_root_bytes out inp work dst data.data.toList buf
+      #[Ssz.zeroChunk] (Ssz.depthFor capacity) R ra ?_ (by decide) (by rw [hnil]; decide)
+      (by rw [hnil]; rfl) hbuf hl)
+      (fun _ ⟨hcall, hrdi, hrsi, hrdx, hrcx, hr8, hr9, hdst⟩ =>
+        ⟨hcall, hrdi, hrsi, hlen ▸ hrdx, hrcx, hr8, hr9, hdst⟩) ?_
+    · intro c hc
+      rw [List.mem_singleton.mp hc]; rfl
+    · rintro t s - ⟨buf', hb, hret⟩
+      refine ⟨_, buf', ?_, hb, hret⟩
+      rw [hpk, Merkle.merkleize_some _ _ (by simp), Merkle.subtreeAt_zeroChunk]
+  · have hmax : max 1 (Ssz.packBytes data).size = (Ssz.packBytes data).size := by omega
+    rw [hmax] at hbuf ⊢
+    refine callSpec_conseq (hash_tree_root_bytes out inp work dst data.data.toList buf
+      (Ssz.packBytes data) (Ssz.depthFor capacity) R ra (Merkle.all32_packBytes data)
+      (by omega) (by rw [hlen]; exact hle) (by rw [hlen]; exact Merkle.flat_packBytes data)
+      hbuf hl)
+      (fun _ ⟨hcall, hrdi, hrsi, hrdx, hrcx, hr8, hr9, hdst⟩ =>
+        ⟨hcall, hrdi, hrsi, hlen ▸ hrdx, hrcx, hr8, hr9, hdst⟩) ?_
+    rintro t s - ⟨buf', hb, hret⟩
+    exact ⟨_, buf', Merkle.merkleize_some _ _ hcap, hb, hret⟩
+
+/-- `ByteVector[n]`: with `count = ⌈n / 32⌉` and the depth of that count,
+`ssz_hash_tree_root_bytes` writes `Ssz.hashTreeRoot`. -/
+theorem hash_tree_root_byteVector [WellFormedLayout lib] (n : Nat) (out inp work : BitVec 64)
+    (dst buf : List UInt8) (data : ByteArray) (R : Mem 64 → Prop) (ra : Int64)
+    (h0 : 0 < n) (hsize : data.size = n)
+    (hbuf : 64 + 32 * (Ssz.chunksForBytes n + 1) ≤ buf.length) (hl : buf.length < 2 ^ 64) :
+    CallSpec lib (some "ssz_hash_tree_root_bytes") ra
+      (fun t =>
+        SysV.Call 112 (Eq (dst.At out) ⋆ (Eq (data.data.toList.At inp) ⋆
+          (Eq (buf.At work) ⋆ R))) ra t ∧
+        t.regs.rdi.toBitVec = out ∧ t.regs.rsi.toBitVec = inp ∧
+        t.regs.rdx.toNat = n ∧ t.regs.rcx.toBitVec = work ∧
+        t.regs.r8.toNat = Ssz.chunksForBytes n ∧
+        t.regs.r9.toNat = Ssz.depthFor (Ssz.chunksForBytes n) ∧ dst.length = 32)
+      (fun t s => ∃ (root : ByteArray) (buf' : List UInt8),
+        Ssz.hashTreeRoot (.byteVector n) (.bytes data) = .ok root ∧
+        buf'.length = buf.length ∧
+        SysV.Ret 112 (Eq (root.data.toList.At out) ⋆
+          (Eq (data.data.toList.At inp) ⋆ (Eq (buf'.At work) ⋆ R))) ra t s) := by
+  have hpk : (Ssz.packBytes data).size = Ssz.chunksForBytes n := by
+    rw [Ssz.packBytes_size, hsize]; rfl
+  have hpos : 1 ≤ Ssz.chunksForBytes n := by
+    show 1 ≤ (n + 32 - 1) / 32
+    omega
+  have hmax : max 1 (Ssz.packBytes data).size = Ssz.chunksForBytes n := by rw [hpk]; omega
+  refine callSpec_conseq (hash_tree_root_packed out inp work dst buf data
+    (Ssz.chunksForBytes n) R ra (by rw [hpk]; exact Nat.le_refl _) (by rw [hmax]; exact hbuf) hl)
+    (fun _ ⟨hcall, hrdi, hrsi, hrdx, hrcx, hr8, hr9, hdst⟩ =>
+      ⟨hcall, hrdi, hrsi, hsize ▸ hrdx, hrcx, hmax ▸ hr8, hr9, hdst⟩) ?_
+  rintro t s - ⟨root, buf', hroot, hb, hret⟩
+  exact ⟨root, buf', by rw [Ssz.hashTreeRoot_byteVector n data hsize]; exact hroot, hb, hret⟩
+
+/-- `uint128` (`width = 16`) and `uint256` (`width = 32`), held as little-endian bytes: with
+`count = 1` and `depth = 0`, `ssz_hash_tree_root_bytes` writes `Ssz.hashTreeRoot`. -/
+theorem hash_tree_root_uintN [WellFormedLayout lib] (width n : Nat)
+    (out inp work : BitVec 64) (dst buf : List UInt8) (R : Mem 64 → Prop) (ra : Int64)
+    (hw : width = 16 ∨ width = 32) (hfit : n < 2 ^ (8 * width))
+    (hbuf : 128 ≤ buf.length) (hl : buf.length < 2 ^ 64) :
+    CallSpec lib (some "ssz_hash_tree_root_bytes") ra
+      (fun t =>
+        SysV.Call 112 (Eq (dst.At out) ⋆ (Eq ((Ssz.uintBytes width n).data.toList.At inp) ⋆
+          (Eq (buf.At work) ⋆ R))) ra t ∧
+        t.regs.rdi.toBitVec = out ∧ t.regs.rsi.toBitVec = inp ∧
+        t.regs.rdx.toNat = width ∧ t.regs.rcx.toBitVec = work ∧
+        t.regs.r8.toNat = 1 ∧ t.regs.r9.toNat = 0 ∧ dst.length = 32)
+      (fun t s => ∃ (root : ByteArray) (buf' : List UInt8),
+        Ssz.hashTreeRoot (.uint width) (.uint n) = .ok root ∧
+        buf'.length = buf.length ∧
+        SysV.Ret 112 (Eq (root.data.toList.At out) ⋆
+          (Eq ((Ssz.uintBytes width n).data.toList.At inp) ⋆ (Eq (buf'.At work) ⋆ R))) ra t s) := by
+  have hsize : (Ssz.uintBytes width n).size = width := by
+    show (Ssz.uintBytes width n).data.toList.length = width
+    rw [← natToBytes_eq_uintBytes, Nat.toBytes_length]
+  have hc : Ssz.chunksForBytes width = 1 := by rcases hw with rfl | rfl <;> rfl
+  have hd : Ssz.depthFor (Ssz.chunksForBytes width) = 0 := by rw [hc]; exact Ssz.depthFor_pow 0
+  refine callSpec_conseq (hash_tree_root_byteVector width out inp work dst buf
+    (Ssz.uintBytes width n) R ra (by rcases hw with rfl | rfl <;> decide) hsize
+    (by rw [hc]; exact hbuf) hl)
+    (fun _ ⟨hcall, hrdi, hrsi, hrdx, hrcx, hr8, hr9, hdst⟩ =>
+      ⟨hcall, hrdi, hrsi, hrdx, hrcx, hc ▸ hr8, hd ▸ hr9, hdst⟩) ?_
+  rintro t s - ⟨root, buf', hroot, hb, hret⟩
+  exact ⟨root, buf', by rw [Ssz.hashTreeRoot_uint_eq_byteVector width n hfit]; exact hroot, hb,
+    hret⟩
+
+/-- `void ssz_mix_in_length(uint8_t *out, uint8_t *pair, size_t length)`: `pair` holds a root
+in its first 32 bytes; the procedure writes the length after it and writes to `out`
+`Ssz.mixIn root length`, the root of a list. -/
+theorem mix_in_length [WellFormedLayout lib] (out pair : BitVec 64) (dst junk : List UInt8)
+    (root : ByteArray) (v : UInt64) (R : Mem 64 → Prop) (ra : Int64)
+    (hroot : root.size = 32) (hjunk : junk.length = 32) :
+    CallSpec lib (some "ssz_mix_in_length") ra
+      (fun t =>
+        SysV.Call 32 (Eq (dst.At out) ⋆ (Eq ((root.data.toList ++ junk).At pair) ⋆ R)) ra t ∧
+        t.regs.rdi.toBitVec = out ∧ t.regs.rsi.toBitVec = pair ∧ t.regs.rdx = v ∧
+        dst.length = 32)
+      (fun t s =>
+        SysV.Ret 32 (Eq ((Ssz.mixIn root (Ssz.uintBytes 32 v.toNat)).data.toList.At out) ⋆
+          (Eq ((root.data.toList ++ (Ssz.uintBytes 32 v.toNat).data.toList).At pair) ⋆ R))
+          ra t s) := by
+  refine callSpec_conseq
+    (CallSpec.of_slice (MixIn.mix_spec out pair dst root.data.toList junk v R ra
+      (by rw [Array.length_toList]; exact hroot) hjunk)) (fun _ h => h) ?_
+  intro t s _ hret
+  have hp : MixIn.pairOf root.data.toList v =
+      root.data.toList ++ (Ssz.uintBytes 32 v.toNat).data.toList := by
+    rw [MixIn.pairOf, Merkle.word_bytes]
+  rw [hp, Merkle.sha_pair root (Ssz.uintBytes 32 v.toNat)] at hret
+  exact hret
+
+/-- `List`-kind roots: the root of a byte list is the two procedures in sequence.  With `root`
+the result of `ssz_hash_tree_root_bytes` (`hash_tree_root_packed` at the capacity of the
+limit) and the length mixed in by `ssz_mix_in_length`, the result is `Ssz.hashTreeRoot`. -/
+theorem hash_tree_root_byteList (limit : Nat) (data root : ByteArray) (h : data.size ≤ limit)
+    (hn : data.size < 2 ^ 64)
+    (hr : Ssz.merkleizeBoundedUnchecked (Ssz.packBytes data)
+      (some (Ssz.chunksForBytes limit)) = .ok root) :
+    Ssz.hashTreeRoot (.byteList limit) (.bytes data) =
+      .ok (Ssz.mixIn root (Ssz.uintBytes 32 data.size)) :=
+  Merkle.byteList_root limit data root h hn hr
 
 end SszAsm.Lib

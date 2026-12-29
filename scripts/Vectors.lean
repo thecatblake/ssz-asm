@@ -14,6 +14,7 @@ here by `EthLib.Serialization.Ssz` (`serialize`, `deserialize`, `hashTreeRoot`) 
     copy  <type> <value> <expected encoding>
     mroot <type> <nodes> <capacity in nodes> <length to mix in, or -> <expected root>
     dfix  <type> <input> <size of the type> <ok expected-value | err>
+    dlist <type> <input> <limit of the byte list> <ok expected-value | err>
 
 `copy` and `mroot` are the types of any size.  The value of a `copy` line is the in-memory
 representation, built here without EthLib; the nodes of an `mroot` line are the bytes the
@@ -117,6 +118,18 @@ def emitFixed (name : String) (desc : Ssz.Desc) (size : Nat) (seed : UInt64) : I
     | .error _ => IO.println s!"dfix {name} {hex input} {size} err"
   return seed
 
+/-- Decoding a byte list from inputs within and over its limit. -/
+def emitByteList (limit : Nat) (seed : UInt64) : IO UInt64 := do
+  let mut seed := seed
+  for len in [0, 1, limit / 2, limit - 1, limit, limit, limit + 1, limit + 2, 2 * limit + 3] do
+    let (input, s) := (randBytes len).run seed
+    seed := s
+    match Ssz.deserialize (.byteList limit) input with
+    | .ok value =>
+      IO.println s!"dlist bytelist{limit} {hex input} {limit} ok {okHex (Ssz.serialize (.byteList limit) value)}"
+    | .error _ => IO.println s!"dlist bytelist{limit} {hex input} {limit} err"
+  return seed
+
 def rootOf (desc : Ssz.Desc) (value : Ssz.Value) : ByteArray :=
   match Ssz.hashTreeRoot desc value with
   | .ok r => r
@@ -189,6 +202,8 @@ def anyTypes (seed : UInt64) : IO UInt64 := do
     let repr := b ++ b.extract 0 8 ++ b.extract 88 120
     for n in [1, 4, 20, 31, 33, 48, 64, 96] do
       seed ← emitFixed s!"bytevector{n}" (.byteVector n) n seed
+    for limit in [1, 5, 31, 32, 33, 64, 90] do
+      seed ← emitByteList limit seed
     seed ← emitFixed "uint128" (.uint 16) 16 seed
     seed ← emitFixed "uint256" (.uint 32) 32 seed
     seed ← emitFixed "vector_uint64_5" (.vector (.uint 8) 5) 40 seed

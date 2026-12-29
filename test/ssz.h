@@ -64,7 +64,25 @@ size_t ssz_serialize_bytes(uint8_t *out, const uint8_t *in, size_t n);
  * a vector or container of such parts): returns 0 and copies the len input bytes to out if
  * len == size; returns 1 and leaves out untouched otherwise. */
 int ssz_deserialize_bytes(uint8_t *out, const uint8_t *in, size_t len, size_t size);
+/* Deserialization of a byte list: returns 0 and copies the len input bytes to the front of
+ * out (which has room for limit bytes; the value's length is len) if len <= limit; returns 1
+ * and leaves out untouched otherwise. */
+int ssz_deserialize_bytelist(uint8_t *out, const uint8_t *in, size_t len, size_t limit);
 void ssz_zero(uint8_t *out, size_t n);
 void ssz_merkleize(uint8_t *work, size_t count, size_t depth);
+
+/* The root of a value held as bytes: packs the len input bytes into count >= 1 nodes of 32
+ * bytes (len <= 32 * count), padding with zeros, and writes to out the root of the tree of
+ * the given depth over them.  work holds 64 + 32 * count + 32 bytes and is overwritten.
+ *   ByteVector[N], uint128, uint256:  count = ceil(N / 32), depth = that of count
+ *   ByteList[N]: count = max(1, ceil(len / 32)), depth = that of ceil(N / 32);
+ *                then ssz_mix_in_length with len
+ * Needs 112 bytes of stack. */
+void ssz_hash_tree_root_bytes(uint8_t *out, const uint8_t *in, size_t len, uint8_t *work,
+                              size_t count, size_t depth);
+
+/* mix_in_length: pair is 64 bytes whose first 32 are a root.  Writes the length after the
+ * root as a 256-bit little-endian integer and writes to out the hash of the 64 bytes. */
+void ssz_mix_in_length(uint8_t *out, uint8_t *pair, size_t length);
 
 #endif
