@@ -37,7 +37,7 @@ static const struct type types[] = {
 };
 
 #define GUARD 16
-#define MAXLEN 128
+#define MAXLEN 192
 
 static int failures, cases;
 
@@ -67,6 +67,30 @@ static uint64_t reg_of(const struct type *t, const uint8_t *repr) {
   return v;
 }
 
+/* The root of a type of any size, from the bytes of its nodes: pack them into whole nodes
+ * (at least one), merkleize to the depth of the capacity, and mix in the length of a list.
+ * Every step that touches the data is a verified procedure. */
+static void root_of_nodes(uint8_t out[32], const uint8_t *data, size_t n, size_t capacity,
+                          int mix, uint64_t length) {
+  static uint8_t work[64 + MAXLEN + 64 + 32];
+  uint8_t pair[64];
+  size_t count = (n + 31) / 32, depth = 0;
+  if (count == 0) count = 1;
+  while (((size_t)1 << depth) < capacity) depth++;
+  memset(work, 0xcc, sizeof work);
+  ssz_zero(work + 64, 32 * count);
+  ssz_serialize_bytes(work + 64, data, n);
+  ssz_merkleize(work, count, depth);
+  if (!mix) {
+    ssz_serialize_bytes(out, work + 64, 32);
+    return;
+  }
+  ssz_serialize_bytes(pair, work + 64, 32);
+  ssz_zero(pair + 32, 32);
+  ssz_serialize_bytes(pair + 32, (const uint8_t *)&length, 8);
+  ssz_hash_pair(out, pair);
+}
+
 static void fail(const char *line, const char *why) {
   failures++;
   printf("FAIL (%s): %s", why, line);
@@ -92,11 +116,11 @@ int main(int argc, char **argv) {
   }
   FILE *f = fopen(argv[1], "r");
   if (!f) { perror(argv[1]); return 2; }
-  char line[1024], op[8], w1[300], w2[300], w3[300];
+  char line[1024], op[8], w1[400], w2[400], w3[400], w4[400], w5[400];
   uint8_t in[MAXLEN], want[MAXLEN];
   struct buf out;
   while (fgets(line, sizeof line, f)) {
-    int n = sscanf(line, "%7s %299s %299s %299s", op, w1, w2, w3);
+    int n = sscanf(line, "%7s %399s %399s %399s", op, w1, w2, w3);
     if (n < 3) continue;
     cases++;
     uint8_t *o = buf_init(&out);
@@ -105,6 +129,22 @@ int main(int argc, char **argv) {
       unhex(w2, want);
       ssz_hash_pair(o, in);
       if (!buf_ok(&out, want, 32)) fail(line, "digest");
+    } else if (strcmp(op, "copy") == 0) {
+      size_t m = unhex(w2, in);
+      size_t len = unhex(w3, want);
+      size_t got = ssz_serialize_bytes(o, in, m);
+      if (got != len) fail(line, "length");
+      else if (!buf_ok(&out, want, len)) fail(line, "bytes");
+    } else if (strcmp(op, "mroot") == 0) {
+      if (sscanf(line, "%*s %*s %399s %399s %399s %399s", w2, w3, w4, w5) != 4) {
+        fprintf(stderr, "bad mroot line\n");
+        return 2;
+      }
+      size_t m = unhex(w2, in);
+      int mix = strcmp(w4, "-") != 0;
+      unhex(w5, want);
+      root_of_nodes(o, in, m, strtoull(w3, NULL, 10), mix, mix ? strtoull(w4, NULL, 10) : 0);
+      if (!buf_ok(&out, want, 32)) fail(line, "root");
     } else if (strcmp(op, "ser") == 0) {
       const struct type *t = find(w1);
       unhex(w2, in);
@@ -127,8 +167,8 @@ int main(int argc, char **argv) {
       int got = ((de_fn)t->de)(o, in, len);
       if (ok) {
         char *last = strrchr(line, ' ');
-        char w4[300];
-        sscanf(last, "%299s", w4);
+        char w4[400];
+        sscanf(last, "%399s", w4);
         size_t m = unhex(w4, want);
         if (got != 0) fail(line, "rejected a valid encoding");
         else if (m != t->size || !buf_ok(&out, want, m)) fail(line, "value");

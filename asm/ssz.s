@@ -43,6 +43,12 @@
 .type ssz_hash_tree_root_bytes32, @function
 .globl ssz_hash_tree_root_checkpoint
 .type ssz_hash_tree_root_checkpoint, @function
+.globl ssz_merkleize
+.type ssz_merkleize, @function
+.globl ssz_zero
+.type ssz_zero, @function
+.globl ssz_serialize_bytes
+.type ssz_serialize_bytes, @function
 .globl ssz_hash_pair
 .type ssz_hash_pair, @function
 # BEGIN verified program: Kraken.X64.toATT SszAsm.Lib.lib
@@ -892,6 +898,86 @@ movdqu %xmm7, (%rdi)
 punpcklqdq %xmm1, %xmm2
 pshufb %xmm11, %xmm2
 movdqu %xmm2, 16(%rdi)
+ret
+ssz_merkleize:
+pushq %rbx
+pushq %r12
+pushq %r13
+pushq %r14
+pushq %r15
+movq %rdi, %rbx
+movq %rsi, %r12
+movq %rdx, %r14
+movq $64, %rsi
+call ssz_zero
+ssz_merkleize_level:
+subq $0, %r14
+je ssz_merkleize_done
+testq $1, %r12
+je ssz_merkleize_even
+movq %r12, %rdi
+shlq $5, %rdi
+addq %rbx, %rdi
+addq $64, %rdi
+movq %rbx, %rsi
+movq $32, %rdx
+call ssz_serialize_bytes
+addq $1, %r12
+ssz_merkleize_even:
+shrq $1, %r12
+movq $0, %r13
+ssz_merkleize_pair:
+movq %r13, %rdi
+shlq $5, %rdi
+addq %rbx, %rdi
+addq $64, %rdi
+movq %r13, %rsi
+shlq $6, %rsi
+addq %rbx, %rsi
+addq $64, %rsi
+call ssz_hash_pair
+addq $1, %r13
+cmpq %r12, %r13
+jne ssz_merkleize_pair
+movq %rbx, %rdi
+movq %rbx, %rsi
+call ssz_hash_pair
+movq %rbx, %rdi
+addq $32, %rdi
+movq %rbx, %rsi
+movq $32, %rdx
+call ssz_serialize_bytes
+subq $1, %r14
+jmp ssz_merkleize_level
+ssz_merkleize_done:
+popq %r15
+popq %r14
+popq %r13
+popq %r12
+popq %rbx
+ret
+ssz_zero:
+subq $0, %rsi
+je ssz_zero_done
+ssz_zero_loop:
+movb $0, (%rdi)
+addq $1, %rdi
+subq $1, %rsi
+jne ssz_zero_loop
+ssz_zero_done:
+ret
+ssz_serialize_bytes:
+movq %rdx, %rax
+subq $0, %rdx
+je ssz_copy_done
+ssz_copy_loop:
+movb (%rsi), %cl
+movb %cl, (%rdi)
+addq $1, %rsi
+addq $1, %rdi
+subq $1, %rdx
+jne ssz_copy_loop
+ssz_copy_done:
 ret
 ssz_hash_pair:
 movq $289644378169868803, %rax

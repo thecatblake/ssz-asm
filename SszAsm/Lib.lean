@@ -3,6 +3,8 @@ import SszAsm.Deserialize
 import SszAsm.DeserializeSmall
 import SszAsm.RootLeaf
 import SszAsm.Root
+import SszAsm.Merkle.Spec
+import SszAsm.Types
 
 /-!
 # The library
@@ -40,7 +42,8 @@ def lib : Program :=
   DeserializeSmall.ssz_deserialize_bool ++ Copy.ssz_deserialize_bytes32 ++
   Copy.ssz_deserialize_checkpoint ++
   RootLeaf.uint8 ++ RootLeaf.uint16 ++ RootLeaf.uint32 ++ RootLeaf.uint64 ++ RootLeaf.bool ++
-  CopyRoot.ssz_hash_tree_root_bytes32 ++ Root.checkpoint ++ Sha.hashPair
+  CopyRoot.ssz_hash_tree_root_bytes32 ++ Root.checkpoint ++
+  Merkle.merkleize ++ Zero.zero ++ Bytes.copy ++ Sha.hashPair
 
 /-- The entry points, exported as global symbols by `scripts/Emit.lean`. -/
 def entries : List String :=
@@ -51,7 +54,8 @@ def entries : List String :=
    "ssz_deserialize_checkpoint",
    "ssz_hash_tree_root_uint8", "ssz_hash_tree_root_uint16", "ssz_hash_tree_root_uint32",
    "ssz_hash_tree_root_uint64", "ssz_hash_tree_root_bool", "ssz_hash_tree_root_bytes32",
-   "ssz_hash_tree_root_checkpoint", "ssz_hash_pair"]
+   "ssz_hash_tree_root_checkpoint", "ssz_merkleize", "ssz_zero", "ssz_serialize_bytes",
+   "ssz_hash_pair"]
 
 /-- Every entry point is a label of the library. -/
 theorem entries_labels : ∀ e ∈ entries, e ∈ Kraken.Program.labels lib := by decide +kernel
@@ -326,5 +330,189 @@ theorem hashPair_combine [WellFormedLayout lib] (out inp : BitVec 64) (dst : Lis
     (fun _ ⟨hcall, hrdi, hrsi, hdst, hl, hr⟩ =>
       ⟨hcall, hrdi, hrsi, hdst, by rw [ByteArray.size_append, hl, hr]⟩)
     (fun _ _ _ hret => hret)
+
+/-- `ssz_hash_pair` mixes a length into a root, `Ssz.mixIn`: the last step of the root of
+every list. -/
+theorem hashPair_mixIn [WellFormedLayout lib] (out inp : BitVec 64) (dst : List UInt8)
+    (root word : ByteArray) (R : Mem 64 → Prop) (ra : Int64) :
+    CallSpec lib (some "ssz_hash_pair") ra
+      (fun t =>
+        SysV.Call 0 (Eq (dst.At out) ⋆ (Eq ((root ++ word).data.toList.At inp) ⋆ R)) ra t ∧
+        t.regs.rdi.toBitVec = out ∧ t.regs.rsi.toBitVec = inp ∧
+        dst.length = 32 ∧ root.size = 32 ∧ word.size = 32)
+      (fun t s =>
+        SysV.Ret 0 (Eq ((Ssz.mixIn root word).data.toList.At out) ⋆
+          (Eq ((root ++ word).data.toList.At inp) ⋆ R)) ra t s) :=
+  hashPair_combine out inp dst root word R ra
+
+/-! ## Types of any size
+
+The procedures below are not tied to one type.  `ssz_serialize_bytes` copies an encoding;
+`ssz_merkleize` computes the root of a bounded tree over any number of nodes.  Together with
+`ssz_hash_pair` (`hashPair_mixIn`) they give the root of every type whose nodes the caller
+lays out: `EthLib`'s theorems `Ssz.hashTreeRoot_byteVector`, `_byteList`, `_bitVector`,
+`_bitList`, `_vector_basic`, `_vector_composite`, `_list_basic`, `_list_composite` and
+`_container` each state the root of a type as `merkleizeBoundedUnchecked chunks (some capacity)`,
+mixed with the length for a list. -/
+
+/-- `size_t ssz_serialize_bytes(uint8_t *out, const uint8_t *in, size_t n)`: `n` bytes copied,
+`n` returned. -/
+theorem serialize_bytes [WellFormedLayout lib] (out inp : BitVec 64) (dst src : List UInt8)
+    (n : Nat) (R : Mem 64 → Prop) (ra : Int64) :
+    CallSpec lib (some "ssz_serialize_bytes") ra
+      (fun t =>
+        SysV.Call 0 (Eq (dst.At out) ⋆ Eq (src.At inp) ⋆ R) ra t ∧
+        t.regs.rdi.toBitVec = out ∧ t.regs.rsi.toBitVec = inp ∧ t.regs.rdx.toNat = n ∧
+        dst.length = n ∧ src.length = n)
+      (fun t s =>
+        SysV.Ret 0 (Eq (src.At out) ⋆ Eq (src.At inp) ⋆ R) ra t s ∧ s.regs.rax.toNat = n) :=
+  CallSpec.of_slice (Bytes.copy_spec out inp dst src n R ra)
+
+/-- Serialization of a value held in memory as its encoding — a byte vector or byte list, a
+`uint128` or `uint256` in little-endian order, the packed bytes of a bitvector, a vector or
+list of fixed-size elements, a container of fixed-size fields: `ssz_serialize_bytes` writes
+`Ssz.serialize` of it and returns its length. -/
+theorem serialize_encoded [WellFormedLayout lib] (shape : Ssz.Desc) (value : Ssz.Value)
+    (enc : ByteArray) (out inp : BitVec 64) (dst : List UInt8) (R : Mem 64 → Prop) (ra : Int64) :
+    CallSpec lib (some "ssz_serialize_bytes") ra
+      (fun t =>
+        SysV.Call 0 (Eq (dst.At out) ⋆ Eq (enc.data.toList.At inp) ⋆ R) ra t ∧
+        t.regs.rdi.toBitVec = out ∧ t.regs.rsi.toBitVec = inp ∧ t.regs.rdx.toNat = enc.size ∧
+        dst.length = enc.size ∧ Ssz.serialize shape value = .ok enc)
+      (fun t s => ∃ bytes, Ssz.serialize shape value = .ok bytes ∧
+        SysV.Ret 0 (Eq (bytes.data.toList.At out) ⋆ Eq (enc.data.toList.At inp) ⋆ R) ra t s ∧
+        s.regs.rax.toNat = bytes.size) :=
+  callSpec_conseq (serialize_bytes out inp dst enc.data.toList enc.size R ra)
+    (fun _ ⟨hcall, hrdi, hrsi, hrdx, hdst, _⟩ =>
+      ⟨hcall, hrdi, hrsi, hrdx, hdst, Array.length_toList⟩)
+    (fun _ _ ⟨_, _, _, _, _, henc⟩ hret => ⟨enc, henc, hret⟩)
+
+/-- `ByteVector[n]` of any length (`Bytes4`, `Bytes20`, `Bytes48`, `Bytes96`, …), held as
+`uint8_t[n]`: `ssz_serialize_bytes(out, in, n)` writes `Ssz.serialize` of it. -/
+theorem serialize_byteVector [WellFormedLayout lib] (n : Nat) (data : ByteArray)
+    (out inp : BitVec 64) (dst : List UInt8) (R : Mem 64 → Prop) (ra : Int64) :
+    CallSpec lib (some "ssz_serialize_bytes") ra
+      (fun t =>
+        SysV.Call 0 (Eq (dst.At out) ⋆ Eq (data.data.toList.At inp) ⋆ R) ra t ∧
+        t.regs.rdi.toBitVec = out ∧ t.regs.rsi.toBitVec = inp ∧ t.regs.rdx.toNat = n ∧
+        dst.length = n ∧ data.size = n ∧ n < 2 ^ 32)
+      (fun t s => ∃ bytes, Ssz.serialize (.byteVector n) (.bytes data) = .ok bytes ∧
+        SysV.Ret 0 (Eq (bytes.data.toList.At out) ⋆ Eq (data.data.toList.At inp) ⋆ R) ra t s ∧
+        s.regs.rax.toNat = bytes.size) :=
+  callSpec_conseq (serialize_encoded (.byteVector n) (.bytes data) data out inp dst R ra)
+    (fun _ ⟨hcall, hrdi, hrsi, hrdx, hdst, hsize, hn⟩ =>
+      ⟨hcall, hrdi, hrsi, hsize ▸ hrdx, hsize ▸ hdst, _root_.SszAsm.serialize_byteVector hsize hn⟩)
+    (fun _ _ _ hret => hret)
+
+/-- `ByteList[limit]`, held as its `n ≤ limit` bytes: `ssz_serialize_bytes(out, in, n)` writes
+`Ssz.serialize` of it. -/
+theorem serialize_byteList [WellFormedLayout lib] (limit : Nat) (data : ByteArray)
+    (out inp : BitVec 64) (dst : List UInt8) (R : Mem 64 → Prop) (ra : Int64) :
+    CallSpec lib (some "ssz_serialize_bytes") ra
+      (fun t =>
+        SysV.Call 0 (Eq (dst.At out) ⋆ Eq (data.data.toList.At inp) ⋆ R) ra t ∧
+        t.regs.rdi.toBitVec = out ∧ t.regs.rsi.toBitVec = inp ∧
+        t.regs.rdx.toNat = data.size ∧ dst.length = data.size ∧
+        data.size ≤ limit ∧ data.size < 2 ^ 32)
+      (fun t s => ∃ bytes, Ssz.serialize (.byteList limit) (.bytes data) = .ok bytes ∧
+        SysV.Ret 0 (Eq (bytes.data.toList.At out) ⋆ Eq (data.data.toList.At inp) ⋆ R) ra t s ∧
+        s.regs.rax.toNat = bytes.size) :=
+  callSpec_conseq (serialize_encoded (.byteList limit) (.bytes data) data out inp dst R ra)
+    (fun _ ⟨hcall, hrdi, hrsi, hrdx, hdst, hlim, hn⟩ =>
+      ⟨hcall, hrdi, hrsi, hrdx, hdst, _root_.SszAsm.serialize_byteList hlim hn⟩)
+    (fun _ _ _ hret => hret)
+
+/-- An unsigned integer of any byte width (`uint128`: 16, `uint256`: 32), held in memory as
+its little-endian bytes `Ssz.uintBytes width n`: `ssz_serialize_bytes(out, in, width)` writes
+`Ssz.serialize` of it. -/
+theorem serialize_uintN [WellFormedLayout lib] (width n : Nat)
+    (out inp : BitVec 64) (dst : List UInt8) (R : Mem 64 → Prop) (ra : Int64) :
+    CallSpec lib (some "ssz_serialize_bytes") ra
+      (fun t =>
+        SysV.Call 0 (Eq (dst.At out) ⋆ Eq ((Ssz.uintBytes width n).data.toList.At inp) ⋆ R)
+          ra t ∧
+        t.regs.rdi.toBitVec = out ∧ t.regs.rsi.toBitVec = inp ∧
+        t.regs.rdx.toNat = (Ssz.uintBytes width n).size ∧
+        dst.length = (Ssz.uintBytes width n).size ∧ n < 2 ^ (8 * width))
+      (fun t s => ∃ bytes, Ssz.serialize (.uint width) (.uint n) = .ok bytes ∧
+        SysV.Ret 0 (Eq (bytes.data.toList.At out) ⋆
+          Eq ((Ssz.uintBytes width n).data.toList.At inp) ⋆ R) ra t s ∧
+        s.regs.rax.toNat = bytes.size) :=
+  callSpec_conseq
+    (serialize_encoded (.uint width) (.uint n) (Ssz.uintBytes width n) out inp dst R ra)
+    (fun _ ⟨hcall, hrdi, hrsi, hrdx, hdst, hfit⟩ =>
+      ⟨hcall, hrdi, hrsi, hrdx, hdst, serialize_uint hfit⟩)
+    (fun _ _ _ hret => hret)
+
+/-- `void ssz_zero(uint8_t *out, size_t n)`: `n` zero bytes, the padding of the last node. -/
+theorem zero [WellFormedLayout lib] (out : BitVec 64) (dst : List UInt8) (n : Nat)
+    (R : Mem 64 → Prop) (ra : Int64) :
+    CallSpec lib (some "ssz_zero") ra
+      (fun t =>
+        SysV.Call 0 (Eq (dst.At out) ⋆ R) ra t ∧
+        t.regs.rdi.toBitVec = out ∧ t.regs.rsi.toNat = n ∧ dst.length = n)
+      (fun t s => SysV.Ret 0 (Eq ((List.replicate n 0).At out) ⋆ R) ra t s) :=
+  CallSpec.of_slice (Zero.zero_spec out dst n R ra)
+
+/-- `void ssz_merkleize(uint8_t *work, size_t count, size_t depth)`.
+
+`work` holds 64 scratch bytes, then `count ≥ 1` nodes of 32 bytes, then at least 32 more
+bytes.  The procedure leaves at `work + 64` the root of the tree of the given depth over the
+nodes, `Ssz.subtreeAt chunks depth 0`; the rest of the buffer is overwritten. -/
+theorem merkleize [WellFormedLayout lib] (work : BitVec 64) (chunks : Array ByteArray)
+    (scratch tail : List UInt8) (depth : Nat) (R : Mem 64 → Prop) (ra : Int64)
+    (hscratch : scratch.length = 64) (hchunks : Merkle.All32 chunks.toList)
+    (hcount : 1 ≤ chunks.size) (htail : 32 ≤ tail.length)
+    (hsize : 64 + 32 * chunks.size + tail.length < 2 ^ 64) :
+    CallSpec lib (some "ssz_merkleize") ra
+      (fun t =>
+        SysV.Call 48 (Eq ((scratch ++ (Merkle.flat chunks.toList ++ tail)).At work) ⋆ R) ra t ∧
+        t.regs.rdi.toBitVec = work ∧ t.regs.rsi.toNat = chunks.size ∧
+        t.regs.rdx.toNat = depth)
+      (fun t s => ∃ scratch' tail', scratch'.length = 64 ∧
+        tail'.length = 32 * (chunks.size - 1) + tail.length ∧
+        SysV.Ret 48 (Eq ((scratch' ++ ((Ssz.subtreeAt chunks depth 0).data.toList ++
+          tail')).At work) ⋆ R) ra t s) :=
+  CallSpec.of_slice
+    (Merkle.merkleize_root_spec work chunks scratch tail depth R ra hscratch hchunks hcount
+      htail hsize)
+
+/-- The root of a bounded tree, as the specification computes it: with the depth of the
+capacity, `ssz_merkleize` returns `Ssz.merkleizeBoundedUnchecked chunks (some capacity)`. -/
+theorem merkleize_bounded [WellFormedLayout lib] (work : BitVec 64) (chunks : Array ByteArray)
+    (capacity : Nat) (scratch tail : List UInt8) (R : Mem 64 → Prop) (ra : Int64)
+    (hscratch : scratch.length = 64) (hchunks : Merkle.All32 chunks.toList)
+    (hcount : 1 ≤ chunks.size) (hcap : chunks.size ≤ capacity) (htail : 32 ≤ tail.length)
+    (hsize : 64 + 32 * chunks.size + tail.length < 2 ^ 64) :
+    CallSpec lib (some "ssz_merkleize") ra
+      (fun t =>
+        SysV.Call 48 (Eq ((scratch ++ (Merkle.flat chunks.toList ++ tail)).At work) ⋆ R) ra t ∧
+        t.regs.rdi.toBitVec = work ∧ t.regs.rsi.toNat = chunks.size ∧
+        t.regs.rdx.toNat = Ssz.depthFor capacity)
+      (fun t s => ∃ root scratch' tail',
+        Ssz.merkleizeBoundedUnchecked chunks (some capacity) = .ok root ∧
+        scratch'.length = 64 ∧ tail'.length = 32 * (chunks.size - 1) + tail.length ∧
+        SysV.Ret 48 (Eq ((scratch' ++ (root.data.toList ++ tail')).At work) ⋆ R) ra t s) :=
+  callSpec_conseq
+    (merkleize work chunks scratch tail (Ssz.depthFor capacity) R ra hscratch hchunks hcount
+      htail hsize)
+    (fun _ h => h)
+    (fun _ _ _ ⟨s', t', h1, h2, hret⟩ =>
+      ⟨_, s', t', Merkle.merkleize_some chunks capacity hcap, h1, h2, hret⟩)
+
+/-- The tree over no nodes — an empty list — is the tree over one zero node, which is how
+`ssz_merkleize`, needing at least one node, computes it. -/
+theorem merkleize_empty (capacity : Nat) :
+    Ssz.merkleizeBoundedUnchecked #[] (some capacity) =
+      Ssz.merkleizeBoundedUnchecked #[Ssz.zeroChunk] (some (max capacity 1)) := by
+  have hd : Ssz.depthFor (max capacity 1) = Ssz.depthFor capacity := by
+    rcases Nat.eq_zero_or_pos capacity with rfl | h
+    · show Ssz.depthFor 1 = Ssz.depthFor 0
+      have h1 : Ssz.depthFor 1 = 0 := Ssz.depthFor_pow 0
+      have h0 : Ssz.depthFor 0 = 0 := by unfold Ssz.depthFor; simp
+      rw [h1, h0]
+    · rw [Nat.max_eq_left h]
+  rw [Merkle.merkleize_some _ _ (by simp), Merkle.merkleize_some _ _ (by simp; omega),
+    Merkle.subtreeAt_zeroChunk, hd]
 
 end SszAsm.Lib

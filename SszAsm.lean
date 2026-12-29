@@ -9,6 +9,14 @@ import SszAsm.DeserializeSmall
 import SszAsm.RootLeaf
 import SszAsm.Sha.Pair
 import SszAsm.Root
+import SszAsm.Types
+import SszAsm.Bytes
+import SszAsm.Zero
+import SszAsm.Call
+import SszAsm.Merkle.Region
+import SszAsm.Merkle.Proc
+import SszAsm.Merkle.Walk
+import SszAsm.Merkle.Spec
 import SszAsm.Lib
 import SszAsm.Source
 import SszAsm.Axioms

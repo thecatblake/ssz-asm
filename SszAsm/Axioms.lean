@@ -98,3 +98,43 @@ Every top-level theorem must depend on nothing but Lean's three standard axioms.
 /-- info: 'SszAsm.Lib.hashPair_combine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms SszAsm.Lib.hashPair_combine
+
+/-- info: 'SszAsm.Lib.hashPair_mixIn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SszAsm.Lib.hashPair_mixIn
+
+/-- info: 'SszAsm.Lib.serialize_bytes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SszAsm.Lib.serialize_bytes
+
+/-- info: 'SszAsm.Lib.serialize_encoded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SszAsm.Lib.serialize_encoded
+
+/-- info: 'SszAsm.Lib.zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SszAsm.Lib.zero
+
+/-- info: 'SszAsm.Lib.merkleize' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SszAsm.Lib.merkleize
+
+/-- info: 'SszAsm.Lib.merkleize_bounded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SszAsm.Lib.merkleize_bounded
+
+/-- info: 'SszAsm.Lib.merkleize_empty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SszAsm.Lib.merkleize_empty
+
+/-- info: 'SszAsm.Lib.serialize_byteVector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SszAsm.Lib.serialize_byteVector
+
+/-- info: 'SszAsm.Lib.serialize_byteList' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SszAsm.Lib.serialize_byteList
+
+/-- info: 'SszAsm.Lib.serialize_uintN' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SszAsm.Lib.serialize_uintN

@@ -11,6 +11,12 @@ here by `EthLib.Serialization.Ssz` (`serialize`, `deserialize`, `hashTreeRoot`) 
     de   <type> <input>  <ok expected-value | err>
     root <type> <value>  <expected root>
     pair <64 bytes>      <expected sha256>
+    copy  <type> <value> <expected encoding>
+    mroot <type> <nodes> <capacity in nodes> <length to mix in, or -> <expected root>
+
+`copy` and `mroot` are the types of any size.  The value of a `copy` line is the in-memory
+representation, built here without EthLib; the nodes of an `mroot` line are the bytes the
+caller packs (zero-padded by the test to whole nodes), or the roots of the elements or fields.
 
 Values are written as the bytes of their in-memory representation, in hex (`-` when empty).
 
@@ -77,6 +83,101 @@ def emitDecode (name : String) (desc : Ssz.Desc) (input : ByteArray) : IO Unit :
   | .ok value => IO.println s!"de {name} {hex input} ok {okHex (Ssz.serialize desc value)}"
   | .error _ => IO.println s!"de {name} {hex input} err"
 
+/-! ## Types of any size -/
+
+def num (b : ByteArray) : Nat := b.data.toList.reverse.foldl (fun acc x => acc * 256 + x.toNat) 0
+
+/-- Bits packed into bytes, lowest bit first: the in-memory representation of a bitvector. -/
+def packBools (bits : List Bool) : ByteArray :=
+  ⟨(List.range ((bits.length + 7) / 8)).toArray.map fun i =>
+    ((List.range 8).foldl (fun acc j => if bits.getD (8 * i + j) false then acc + 2 ^ j else acc)
+      0).toUInt8⟩
+
+def cat (parts : List ByteArray) : ByteArray := parts.foldl (· ++ ·) ByteArray.empty
+
+def chunksOf (n : Nat) : Nat := (n + 31) / 32
+
+def emitAny (name : String) (desc : Ssz.Desc) (value : Ssz.Value) (repr : Option ByteArray)
+    (nodes : ByteArray) (capacity : Nat) (mix : Option Nat) : IO Unit := do
+  if let some repr := repr then
+    IO.println s!"copy {name} {hex repr} {okHex (Ssz.serialize desc value)}"
+  let mixed := match mix with | some n => toString n | none => "-"
+  IO.println s!"mroot {name} {hex nodes} {capacity} {mixed} {okHex (Ssz.hashTreeRoot desc value)}"
+
+def rootOf (desc : Ssz.Desc) (value : Ssz.Value) : ByteArray :=
+  match Ssz.hashTreeRoot desc value with
+  | .ok r => r
+  | .error _ => ByteArray.empty
+
+def anyTypes (seed : UInt64) : IO UInt64 := do
+  let mut seed := seed
+  let draw (n : Nat) (seed : UInt64) : ByteArray × UInt64 := (randBytes n).run seed
+  for round in [0:12] do
+    -- byteVector(N), and uint128 / uint256 held in little-endian order
+    for n in [1, 4, 20, 31, 33, 48, 64, 96] do
+      let (b, s) := draw n seed
+      seed := s
+      emitAny s!"bytevector{n}" (.byteVector n) (.bytes b) (some b) b (chunksOf n) none
+    for w in [16, 32] do
+      let (b, s) := draw w seed
+      seed := s
+      let b := if round == 0 then ⟨Array.replicate w 0xff⟩ else b
+      emitAny s!"uint{8 * w}" (.uint w) (.uint (num b)) (some b) b 1 none
+    -- byteList(limit 100), from empty to full
+    for n in [0, 1, 31, 32, 33, 64, 99, 100] do
+      let (b, s) := draw n seed
+      seed := s
+      emitAny "bytelist100" (.byteList 100) (.bytes b) (some b) b (chunksOf 100) (some n)
+    -- bitVector(N) and bitList(limit 300): the nodes are the packed bits, without delimiter
+    for n in [1, 8, 10, 255, 256, 257, 300] do
+      let (b, s) := draw n seed
+      seed := s
+      let bits := b.data.toList.map (· % 2 == 1)
+      emitAny s!"bitvector{n}" (.bitVector n) (.bits bits.toArray) (some (packBools bits))
+        (packBools bits) ((n + 255) / 256) none
+    for n in [0, 1, 7, 8, 9, 255, 256, 257, 300] do
+      let (b, s) := draw n seed
+      seed := s
+      let bits := b.data.toList.map (· % 2 == 1)
+      emitAny "bitlist300" (.bitList 300) (.bits bits.toArray) (some (packBools (bits ++ [true])))
+        (packBools bits) ((300 + 255) / 256) (some n)
+    -- vector and list of a basic type: the nodes are the encodings, packed
+    let (b, s) := draw 40 seed
+    seed := s
+    let u64s (b : ByteArray) : List Ssz.Value :=
+      (List.range (b.size / 8)).map fun i => .uint (num (b.extract (8 * i) (8 * i + 8)))
+    emitAny "vector_uint64_5" (.vector (.uint 8) 5) (.seq (u64s b)) (some b) b (chunksOf 40) none
+    for n in [0, 1, 4, 5, 10] do
+      let (b, s) := draw (8 * n) seed
+      seed := s
+      emitAny "list_uint64_10" (.list (.uint 8) 10) (.seq (u64s b)) (some b) b (chunksOf 80)
+        (some n)
+    -- vector and list of a composite type: the nodes are the roots of the elements
+    let (b, s) := draw 96 seed
+    seed := s
+    let b32s (b : ByteArray) : List Ssz.Value :=
+      (List.range (b.size / 32)).map fun i => .bytes (b.extract (32 * i) (32 * i + 32))
+    emitAny "vector_bytes32_3" (.vector bytes32T 3) (.seq (b32s b)) (some b) b 3 none
+    for n in [0, 1, 2, 3, 4] do
+      let (b, s) := draw (40 * n) seed
+      seed := s
+      let cps := (List.range n).map fun i =>
+        checkpointV (num (b.extract (40 * i) (40 * i + 8))) (b.extract (40 * i + 8) (40 * i + 40))
+      emitAny "list_checkpoint_4" (.list checkpointT 4) (.seq cps) (some b)
+        (cat (cps.map (rootOf checkpointT))) 4 (some n)
+    -- a container: the nodes are the roots of the fields
+    let (b, s) := draw 120 seed
+    seed := s
+    let fields : List (Ssz.Desc × Ssz.Value) :=
+      [(.uint 8, .uint (num (b.extract 0 8))), (.byteVector 48, .bytes (b.extract 8 56)),
+       (.uint 32, .uint (num (b.extract 56 88))), (bytes32T, .bytes (b.extract 88 120)),
+       (checkpointT, checkpointV (num (b.extract 0 8)) (b.extract 88 120))]
+    let desc : Ssz.Desc := .container ["a", "b", "c", "d", "e"] (fields.map (·.1))
+    let repr := b ++ b.extract 0 8 ++ b.extract 88 120
+    emitAny "container5" desc (.seq (fields.map (·.2))) (some repr)
+      (cat (fields.map fun f => rootOf f.1 f.2)) 5 none
+  return seed
+
 def main : IO Unit := do
   let mut seed : UInt64 := 0x5a17
   for (name, desc, size) in types do
@@ -102,3 +203,4 @@ def main : IO Unit := do
     seed := s
     let msg := if i == 0 then ⟨Array.replicate 64 0⟩ else if i == 1 then ⟨Array.replicate 64 0xff⟩ else msg
     IO.println s!"pair {hex msg} {hex (EthLib.Cryptography.Hash.sha256 msg)}"
+  let _ ← anyTypes seed

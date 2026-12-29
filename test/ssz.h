@@ -47,4 +47,20 @@ void ssz_hash_tree_root_checkpoint(uint8_t out[32], const struct ssz_checkpoint 
 /* SHA-256 of two 32-byte nodes: the hash of SSZ merkleization. */
 void ssz_hash_pair(uint8_t out[32], const uint8_t in[64]);
 
+/* Types of any size.
+ *
+ * ssz_serialize_bytes copies an encoding: a value held in memory as its encoding (a byte
+ * vector or list, uint128/uint256 in little-endian order, the packed bytes of a bitvector, a
+ * vector or list of fixed-size elements, a container of fixed-size fields) is serialized,
+ * and a valid encoding of one is deserialized, by copying it.  Returns n.
+ *
+ * ssz_zero writes n zero bytes.
+ *
+ * ssz_merkleize computes the root of the tree of the given depth over count >= 1 nodes.
+ * work holds 64 scratch bytes, the count nodes of 32 bytes, and 32 more bytes; the root is
+ * left at work + 64 and the rest of work is overwritten.  Needs SHA-NI, SSSE3 and SSE4.1. */
+size_t ssz_serialize_bytes(uint8_t *out, const uint8_t *in, size_t n);
+void ssz_zero(uint8_t *out, size_t n);
+void ssz_merkleize(uint8_t *work, size_t count, size_t depth);
+
 #endif

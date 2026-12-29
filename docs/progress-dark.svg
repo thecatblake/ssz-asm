@@ -1,263 +1,315 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="886" height="656" viewBox="0 0 886 656" role="img" aria-label="Progress: 66 of 66 cells in scope done">
-<rect width="886" height="656" fill="#0d1117"/>
-<text x="24" y="34" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#e6edf3">Progress: 66 / 66 cells in scope</text>
-<text x="445.0" y="62" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#e6edf3">serialize</text>
-<text x="395.0" y="84" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#8d96a0">asm</text>
-<text x="445.0" y="84" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#8d96a0">proof</text>
-<text x="495.0" y="84" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#8d96a0">test</text>
-<text x="617.0" y="62" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#e6edf3">deserialize</text>
-<text x="567.0" y="84" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#8d96a0">asm</text>
-<text x="617.0" y="84" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#8d96a0">proof</text>
-<text x="667.0" y="84" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#8d96a0">test</text>
-<text x="789.0" y="62" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#e6edf3">hash_tree_root</text>
-<text x="739.0" y="84" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#8d96a0">asm</text>
-<text x="789.0" y="84" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#8d96a0">proof</text>
-<text x="839.0" y="84" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#8d96a0">test</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="946" height="926" viewBox="0 0 946 926" role="img" aria-label="Progress matrix">
+<rect width="946" height="926" fill="#0d1117"/>
+<text x="24" y="34" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#e6edf3">Progress</text>
+<text x="505.0" y="62" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#e6edf3">serialize</text>
+<text x="455.0" y="84" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#8d96a0">asm</text>
+<text x="505.0" y="84" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#8d96a0">proof</text>
+<text x="555.0" y="84" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#8d96a0">test</text>
+<text x="677.0" y="62" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#e6edf3">deserialize</text>
+<text x="627.0" y="84" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#8d96a0">asm</text>
+<text x="677.0" y="84" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#8d96a0">proof</text>
+<text x="727.0" y="84" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#8d96a0">test</text>
+<text x="849.0" y="62" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#e6edf3">hash_tree_root</text>
+<text x="799.0" y="84" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#8d96a0">asm</text>
+<text x="849.0" y="84" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#8d96a0">proof</text>
+<text x="899.0" y="84" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#8d96a0">test</text>
 <text x="24" y="112" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#e6edf3">uint8</text>
-<rect x="372" y="96" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M389.0 107.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="422" y="96" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M439.0 107.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="472" y="96" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M489.0 107.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="544" y="96" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M561.0 107.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="594" y="96" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M611.0 107.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="644" y="96" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M661.0 107.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="716" y="96" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M733.0 107.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="766" y="96" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M783.0 107.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="816" y="96" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M833.0 107.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="432" y="96" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M449.0 107.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="482" y="96" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M499.0 107.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="532" y="96" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M549.0 107.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="604" y="96" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M621.0 107.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="654" y="96" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M671.0 107.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="704" y="96" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M721.0 107.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="776" y="96" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M793.0 107.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="826" y="96" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M843.0 107.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="876" y="96" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M893.0 107.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="24" y="142" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#e6edf3">uint16</text>
-<rect x="372" y="126" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M389.0 137.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="422" y="126" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M439.0 137.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="472" y="126" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M489.0 137.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="544" y="126" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M561.0 137.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="594" y="126" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M611.0 137.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="644" y="126" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M661.0 137.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="716" y="126" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M733.0 137.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="766" y="126" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M783.0 137.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="816" y="126" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M833.0 137.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="432" y="126" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M449.0 137.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="482" y="126" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M499.0 137.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="532" y="126" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M549.0 137.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="604" y="126" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M621.0 137.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="654" y="126" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M671.0 137.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="704" y="126" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M721.0 137.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="776" y="126" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M793.0 137.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="826" y="126" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M843.0 137.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="876" y="126" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M893.0 137.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="24" y="172" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#e6edf3">uint32</text>
-<rect x="372" y="156" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M389.0 167.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="422" y="156" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M439.0 167.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="472" y="156" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M489.0 167.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="544" y="156" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M561.0 167.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="594" y="156" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M611.0 167.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="644" y="156" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M661.0 167.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="716" y="156" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M733.0 167.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="766" y="156" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M783.0 167.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="816" y="156" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M833.0 167.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="432" y="156" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M449.0 167.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="482" y="156" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M499.0 167.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="532" y="156" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M549.0 167.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="604" y="156" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M621.0 167.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="654" y="156" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M671.0 167.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="704" y="156" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M721.0 167.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="776" y="156" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M793.0 167.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="826" y="156" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M843.0 167.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="876" y="156" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M893.0 167.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="24" y="202" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#e6edf3">uint64</text>
-<rect x="372" y="186" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M389.0 197.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="422" y="186" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M439.0 197.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="472" y="186" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M489.0 197.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="544" y="186" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M561.0 197.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="594" y="186" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M611.0 197.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="644" y="186" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M661.0 197.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="716" y="186" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M733.0 197.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="766" y="186" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M783.0 197.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="816" y="186" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M833.0 197.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="432" y="186" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M449.0 197.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="482" y="186" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M499.0 197.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="532" y="186" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M549.0 197.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="604" y="186" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M621.0 197.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="654" y="186" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M671.0 197.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="704" y="186" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M721.0 197.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="776" y="186" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M793.0 197.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="826" y="186" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M843.0 197.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="876" y="186" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M893.0 197.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="24" y="232" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#e6edf3">boolean</text>
-<rect x="372" y="216" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M389.0 227.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="422" y="216" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M439.0 227.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="472" y="216" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M489.0 227.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="544" y="216" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M561.0 227.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="594" y="216" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M611.0 227.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="644" y="216" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M661.0 227.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="716" y="216" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M733.0 227.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="766" y="216" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M783.0 227.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="816" y="216" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M833.0 227.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="432" y="216" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M449.0 227.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="482" y="216" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M499.0 227.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="532" y="216" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M549.0 227.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="604" y="216" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M621.0 227.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="654" y="216" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M671.0 227.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="704" y="216" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M721.0 227.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="776" y="216" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M793.0 227.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="826" y="216" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M843.0 227.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="876" y="216" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M893.0 227.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="24" y="262" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#e6edf3">Bytes32  (ByteVector[32])</text>
-<rect x="372" y="246" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M389.0 257.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="422" y="246" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M439.0 257.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="472" y="246" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M489.0 257.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="544" y="246" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M561.0 257.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="594" y="246" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M611.0 257.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="644" y="246" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M661.0 257.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="716" y="246" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M733.0 257.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="766" y="246" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M783.0 257.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="816" y="246" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M833.0 257.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="432" y="246" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M449.0 257.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="482" y="246" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M499.0 257.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="532" y="246" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M549.0 257.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="604" y="246" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M621.0 257.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="654" y="246" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M671.0 257.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="704" y="246" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M721.0 257.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="776" y="246" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M793.0 257.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="826" y="246" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M843.0 257.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="876" y="246" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M893.0 257.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="24" y="292" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#e6edf3">Checkpoint  {epoch: uint64, root: Bytes32}</text>
-<rect x="372" y="276" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M389.0 287.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="422" y="276" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M439.0 287.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="472" y="276" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M489.0 287.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="544" y="276" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M561.0 287.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="594" y="276" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M611.0 287.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="644" y="276" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M661.0 287.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="716" y="276" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M733.0 287.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="766" y="276" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M783.0 287.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="816" y="276" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M833.0 287.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="24" x2="862" y1="311" y2="311" stroke="#30363d"/>
-<text x="24" y="336" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#e6edf3">SHA-256 of two nodes  (ssz_hash_pair)</text>
-<rect x="716" y="320" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M733.0 331.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="766" y="320" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M783.0 331.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="816" y="320" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M833.0 331.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="24" x2="862" y1="355" y2="355" stroke="#30363d"/>
-<text x="24" y="374" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#8d96a0">NOT COVERED</text>
-<text x="24" y="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#8d96a0">uint128, uint256</text>
-<rect x="372.5" y="384.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="395.0" y="399" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="422.5" y="384.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="445.0" y="399" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="472.5" y="384.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="495.0" y="399" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="544.5" y="384.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="567.0" y="399" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="594.5" y="384.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="617.0" y="399" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="644.5" y="384.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="667.0" y="399" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="716.5" y="384.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="739.0" y="399" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="766.5" y="384.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="789.0" y="399" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="816.5" y="384.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="839.0" y="399" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<text x="24" y="430" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#8d96a0">Vector[T, N], List[T, N]</text>
-<rect x="372.5" y="414.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="395.0" y="429" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="422.5" y="414.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="445.0" y="429" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="472.5" y="414.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="495.0" y="429" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="544.5" y="414.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="567.0" y="429" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="594.5" y="414.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="617.0" y="429" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="644.5" y="414.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="667.0" y="429" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="716.5" y="414.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="739.0" y="429" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="766.5" y="414.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="789.0" y="429" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="816.5" y="414.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="839.0" y="429" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<text x="24" y="460" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#8d96a0">Bitvector[N], Bitlist[N]</text>
-<rect x="372.5" y="444.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="395.0" y="459" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="422.5" y="444.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="445.0" y="459" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="472.5" y="444.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="495.0" y="459" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="544.5" y="444.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="567.0" y="459" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="594.5" y="444.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="617.0" y="459" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="644.5" y="444.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="667.0" y="459" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="716.5" y="444.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="739.0" y="459" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="766.5" y="444.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="789.0" y="459" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="816.5" y="444.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="839.0" y="459" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<text x="24" y="490" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#8d96a0">ByteList[N], other ByteVector[N]</text>
-<rect x="372.5" y="474.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="395.0" y="489" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="422.5" y="474.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="445.0" y="489" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="472.5" y="474.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="495.0" y="489" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="544.5" y="474.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="567.0" y="489" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="594.5" y="474.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="617.0" y="489" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="644.5" y="474.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="667.0" y="489" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="716.5" y="474.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="739.0" y="489" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="766.5" y="474.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="789.0" y="489" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="816.5" y="474.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="839.0" y="489" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<text x="24" y="520" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#8d96a0">other containers, Union, progressive</text>
-<rect x="372.5" y="504.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="395.0" y="519" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="422.5" y="504.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="445.0" y="519" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="472.5" y="504.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="495.0" y="519" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="544.5" y="504.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="567.0" y="519" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="594.5" y="504.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="617.0" y="519" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="644.5" y="504.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="667.0" y="519" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="716.5" y="504.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="739.0" y="519" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="766.5" y="504.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="789.0" y="519" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="816.5" y="504.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="839.0" y="519" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<rect x="24" y="550" width="46" height="22" rx="4" fill="#2ea043"/>
-<path d="M41.0 561.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="80" y="565" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#e6edf3">done</text>
-<rect x="150.5" y="550.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
-<text x="173.0" y="565" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">–</text>
-<text x="206" y="565" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#e6edf3">not covered</text>
-<text x="24" y="596" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8d96a0">asm: x86-64 procedure written in Lean (Kraken syntax) and emitted to asm/ssz.s</text>
-<text x="24" y="612" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8d96a0">proof: refinement of EthLib's Ssz specification proved in Lean, no sorry, standard axioms only</text>
-<text x="24" y="628" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8d96a0">test: outputs equal to EthLib on every vector of the differential test (CI, x86-64)</text>
+<rect x="432" y="276" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M449.0 287.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="482" y="276" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M499.0 287.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="532" y="276" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M549.0 287.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="604" y="276" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M621.0 287.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="654" y="276" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M671.0 287.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="704" y="276" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M721.0 287.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="776" y="276" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M793.0 287.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="826" y="276" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M843.0 287.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="876" y="276" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M893.0 287.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="24" x2="922" y1="311" y2="311" stroke="#30363d"/>
+<text x="24" y="332" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#8d96a0">BUILDING BLOCKS</text>
+<text x="24" y="358" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#e6edf3">SHA-256 of two nodes, mix_in_length  (ssz_hash_pair)</text>
+<rect x="776" y="342" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M793.0 353.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="826" y="342" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M843.0 353.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="876" y="342" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M893.0 353.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="388" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#e6edf3">merkleize: root of a bounded tree  (ssz_merkleize)</text>
+<rect x="776" y="372" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M793.0 383.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="826" y="372" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M843.0 383.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="876" y="372" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M893.0 383.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="24" x2="922" y1="413" y2="413" stroke="#30363d"/>
+<text x="24" y="434" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#8d96a0">TYPES OF ANY SIZE  (ssz_serialize_bytes, ssz_merkleize, ssz_hash_pair)</text>
+<text x="24" y="460" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#e6edf3">ByteVector[N]  (Bytes4, Bytes20, Bytes48, Bytes96, …)</text>
+<rect x="432" y="444" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M449.0 455.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="482" y="444" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M499.0 455.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="532" y="444" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M549.0 455.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="604.5" y="444.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="654.5" y="444.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="704.5" y="444.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="776" y="444" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M793.0 455.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="826" y="444" width="46" height="22" rx="4" fill="#d29922"/>
+<path d="M842.0 455.0 h14" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="876" y="444" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M893.0 455.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="490" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#e6edf3">uint128, uint256</text>
+<rect x="432" y="474" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M449.0 485.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="482" y="474" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M499.0 485.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="532" y="474" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M549.0 485.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="604.5" y="474.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="654.5" y="474.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="704.5" y="474.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="776" y="474" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M793.0 485.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="826" y="474" width="46" height="22" rx="4" fill="#d29922"/>
+<path d="M842.0 485.0 h14" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="876" y="474" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M893.0 485.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="520" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#e6edf3">ByteList[N]</text>
+<rect x="432" y="504" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M449.0 515.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="482" y="504" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M499.0 515.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="532" y="504" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M549.0 515.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="604.5" y="504.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="654.5" y="504.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="704.5" y="504.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="776" y="504" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M793.0 515.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="826" y="504" width="46" height="22" rx="4" fill="#d29922"/>
+<path d="M842.0 515.0 h14" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="876" y="504" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M893.0 515.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="550" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#e6edf3">Bitvector[N]</text>
+<rect x="432" y="534" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M449.0 545.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="482" y="534" width="46" height="22" rx="4" fill="#d29922"/>
+<path d="M498.0 545.0 h14" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="532" y="534" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M549.0 545.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="604.5" y="534.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="654.5" y="534.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="704.5" y="534.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="776" y="534" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M793.0 545.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="826" y="534" width="46" height="22" rx="4" fill="#d29922"/>
+<path d="M842.0 545.0 h14" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="876" y="534" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M893.0 545.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="580" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#e6edf3">Bitlist[N]</text>
+<rect x="432" y="564" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M449.0 575.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="482" y="564" width="46" height="22" rx="4" fill="#d29922"/>
+<path d="M498.0 575.0 h14" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="532" y="564" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M549.0 575.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="604.5" y="564.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="654.5" y="564.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="704.5" y="564.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="776" y="564" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M793.0 575.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="826" y="564" width="46" height="22" rx="4" fill="#d29922"/>
+<path d="M842.0 575.0 h14" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="876" y="564" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M893.0 575.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="610" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#e6edf3">Vector[T, N], List[T, N]  (fixed-size T)</text>
+<rect x="432" y="594" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M449.0 605.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="482" y="594" width="46" height="22" rx="4" fill="#d29922"/>
+<path d="M498.0 605.0 h14" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="532" y="594" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M549.0 605.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="604.5" y="594.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="654.5" y="594.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="704.5" y="594.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="776" y="594" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M793.0 605.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="826" y="594" width="46" height="22" rx="4" fill="#d29922"/>
+<path d="M842.0 605.0 h14" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="876" y="594" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M893.0 605.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="640" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#e6edf3">Container of fixed-size fields</text>
+<rect x="432" y="624" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M449.0 635.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="482" y="624" width="46" height="22" rx="4" fill="#d29922"/>
+<path d="M498.0 635.0 h14" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="532" y="624" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M549.0 635.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="604.5" y="624.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="654.5" y="624.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="704.5" y="624.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="776" y="624" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M793.0 635.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="826" y="624" width="46" height="22" rx="4" fill="#d29922"/>
+<path d="M842.0 635.0 h14" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="876" y="624" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M893.0 635.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="24" x2="922" y1="665" y2="665" stroke="#30363d"/>
+<text x="24" y="686" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#8d96a0">NOT COVERED</text>
+<text x="24" y="712" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#8d96a0">variable-size elements and fields (offsets)</text>
+<rect x="432.5" y="696.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="482.5" y="696.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="532.5" y="696.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="604.5" y="696.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="654.5" y="696.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="704.5" y="696.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="776.5" y="696.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="826.5" y="696.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="876.5" y="696.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<text x="24" y="742" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#8d96a0">Union, progressive and compatible types</text>
+<rect x="432.5" y="726.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="482.5" y="726.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="532.5" y="726.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="604.5" y="726.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="654.5" y="726.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="704.5" y="726.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="776.5" y="726.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="826.5" y="726.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="876.5" y="726.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<rect x="24" y="774" width="46" height="22" rx="4" fill="#2ea043"/>
+<path d="M41.0 785.0 l4 4 l8 -9" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="80" y="789" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#e6edf3">done</text>
+<rect x="154" y="774" width="46" height="22" rx="4" fill="#d29922"/>
+<path d="M170.0 785.0 h14" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="210" y="789" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#e6edf3">partial</text>
+<rect x="284.5" y="774.5" width="45" height="21" rx="4" fill="#161b22" stroke="#30363d" stroke-dasharray="3 3"/>
+<text x="340" y="789" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#e6edf3">not covered</text>
+<text x="24" y="820" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8d96a0" xml:space="preserve">asm: x86-64 procedure written in Lean (Kraken syntax) and emitted to asm/ssz.s</text>
+<text x="24" y="836" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8d96a0" xml:space="preserve">proof: refinement of EthLib's Ssz specification proved in Lean, no sorry, standard axioms only</text>
+<text x="24" y="852" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8d96a0" xml:space="preserve">test: outputs equal to EthLib on every vector of the differential test (CI, x86-64)</text>
+<text x="24" y="868" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8d96a0" xml:space="preserve">partial proof, serialize: the copy is proved; that the bytes held in memory are the encoding is a hypothesis</text>
+<text x="24" y="884" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8d96a0" xml:space="preserve">partial proof, hash_tree_root: the tree (ssz_merkleize) and the length mix-in are proved against EthLib;</text>
+<text x="24" y="900" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8d96a0" xml:space="preserve">    laying the value out as nodes, and calling the procedures in order, is left to the caller</text>
 </svg>
