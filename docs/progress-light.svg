@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="946" height="926" viewBox="0 0 946 926" role="img" aria-label="Progress matrix">
-<rect width="946" height="926" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="946" height="972" viewBox="0 0 946 972" role="img" aria-label="Progress matrix">
+<rect width="946" height="972" fill="#ffffff"/>
 <text x="24" y="34" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#1f2328">Progress</text>
 <text x="505.0" y="62" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#1f2328">serialize</text>
 <text x="455.0" y="84" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#656d76">asm</text>
@@ -163,7 +163,7 @@
 <rect x="876" y="372" width="46" height="22" rx="4" fill="#1a7f37"/>
 <path d="M893.0 383.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="24" x2="922" y1="413" y2="413" stroke="#d0d7de"/>
-<text x="24" y="434" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#656d76">TYPES OF ANY SIZE  (ssz_serialize_bytes, ssz_merkleize, ssz_hash_pair)</text>
+<text x="24" y="434" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#656d76">TYPES OF ANY SIZE  (ssz_serialize_bytes, ssz_deserialize_bytes, ssz_merkleize, ssz_hash_pair)</text>
 <text x="24" y="460" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#1f2328">ByteVector[N]  (Bytes4, Bytes20, Bytes48, Bytes96, …)</text>
 <rect x="432" y="444" width="46" height="22" rx="4" fill="#1a7f37"/>
 <path d="M449.0 455.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -171,9 +171,12 @@
 <path d="M499.0 455.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="532" y="444" width="46" height="22" rx="4" fill="#1a7f37"/>
 <path d="M549.0 455.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="604.5" y="444.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
-<rect x="654.5" y="444.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
-<rect x="704.5" y="444.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
+<rect x="604" y="444" width="46" height="22" rx="4" fill="#1a7f37"/>
+<path d="M621.0 455.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="654" y="444" width="46" height="22" rx="4" fill="#1a7f37"/>
+<path d="M671.0 455.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="704" y="444" width="46" height="22" rx="4" fill="#1a7f37"/>
+<path d="M721.0 455.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="776" y="444" width="46" height="22" rx="4" fill="#1a7f37"/>
 <path d="M793.0 455.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="826" y="444" width="46" height="22" rx="4" fill="#bf8700"/>
@@ -187,9 +190,12 @@
 <path d="M499.0 485.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="532" y="474" width="46" height="22" rx="4" fill="#1a7f37"/>
 <path d="M549.0 485.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="604.5" y="474.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
-<rect x="654.5" y="474.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
-<rect x="704.5" y="474.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
+<rect x="604" y="474" width="46" height="22" rx="4" fill="#1a7f37"/>
+<path d="M621.0 485.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="654" y="474" width="46" height="22" rx="4" fill="#1a7f37"/>
+<path d="M671.0 485.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="704" y="474" width="46" height="22" rx="4" fill="#1a7f37"/>
+<path d="M721.0 485.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="776" y="474" width="46" height="22" rx="4" fill="#1a7f37"/>
 <path d="M793.0 485.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="826" y="474" width="46" height="22" rx="4" fill="#bf8700"/>
@@ -244,23 +250,26 @@
 <path d="M842.0 575.0 h14" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
 <rect x="876" y="564" width="46" height="22" rx="4" fill="#1a7f37"/>
 <path d="M893.0 575.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="24" y="610" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#1f2328">Vector[T, N], List[T, N]  (fixed-size T)</text>
+<text x="24" y="610" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#1f2328">Vector[T, N]  (fixed-size T)</text>
 <rect x="432" y="594" width="46" height="22" rx="4" fill="#1a7f37"/>
 <path d="M449.0 605.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="482" y="594" width="46" height="22" rx="4" fill="#bf8700"/>
 <path d="M498.0 605.0 h14" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
 <rect x="532" y="594" width="46" height="22" rx="4" fill="#1a7f37"/>
 <path d="M549.0 605.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="604.5" y="594.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
-<rect x="654.5" y="594.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
-<rect x="704.5" y="594.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
+<rect x="604" y="594" width="46" height="22" rx="4" fill="#1a7f37"/>
+<path d="M621.0 605.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="654" y="594" width="46" height="22" rx="4" fill="#bf8700"/>
+<path d="M670.0 605.0 h14" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="704" y="594" width="46" height="22" rx="4" fill="#1a7f37"/>
+<path d="M721.0 605.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="776" y="594" width="46" height="22" rx="4" fill="#1a7f37"/>
 <path d="M793.0 605.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="826" y="594" width="46" height="22" rx="4" fill="#bf8700"/>
 <path d="M842.0 605.0 h14" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
 <rect x="876" y="594" width="46" height="22" rx="4" fill="#1a7f37"/>
 <path d="M893.0 605.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="24" y="640" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#1f2328">Container of fixed-size fields</text>
+<text x="24" y="640" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#1f2328">List[T, N]  (fixed-size T)</text>
 <rect x="432" y="624" width="46" height="22" rx="4" fill="#1a7f37"/>
 <path d="M449.0 635.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="482" y="624" width="46" height="22" rx="4" fill="#bf8700"/>
@@ -276,19 +285,28 @@
 <path d="M842.0 635.0 h14" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
 <rect x="876" y="624" width="46" height="22" rx="4" fill="#1a7f37"/>
 <path d="M893.0 635.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="24" x2="922" y1="665" y2="665" stroke="#d0d7de"/>
-<text x="24" y="686" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#656d76">NOT COVERED</text>
-<text x="24" y="712" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#656d76">variable-size elements and fields (offsets)</text>
-<rect x="432.5" y="696.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
-<rect x="482.5" y="696.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
-<rect x="532.5" y="696.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
-<rect x="604.5" y="696.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
-<rect x="654.5" y="696.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
-<rect x="704.5" y="696.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
-<rect x="776.5" y="696.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
-<rect x="826.5" y="696.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
-<rect x="876.5" y="696.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
-<text x="24" y="742" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#656d76">Union, progressive and compatible types</text>
+<text x="24" y="670" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#1f2328">Container of fixed-size fields</text>
+<rect x="432" y="654" width="46" height="22" rx="4" fill="#1a7f37"/>
+<path d="M449.0 665.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="482" y="654" width="46" height="22" rx="4" fill="#bf8700"/>
+<path d="M498.0 665.0 h14" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="532" y="654" width="46" height="22" rx="4" fill="#1a7f37"/>
+<path d="M549.0 665.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="604" y="654" width="46" height="22" rx="4" fill="#1a7f37"/>
+<path d="M621.0 665.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="654" y="654" width="46" height="22" rx="4" fill="#bf8700"/>
+<path d="M670.0 665.0 h14" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="704" y="654" width="46" height="22" rx="4" fill="#1a7f37"/>
+<path d="M721.0 665.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="776" y="654" width="46" height="22" rx="4" fill="#1a7f37"/>
+<path d="M793.0 665.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="826" y="654" width="46" height="22" rx="4" fill="#bf8700"/>
+<path d="M842.0 665.0 h14" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="876" y="654" width="46" height="22" rx="4" fill="#1a7f37"/>
+<path d="M893.0 665.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="24" x2="922" y1="695" y2="695" stroke="#d0d7de"/>
+<text x="24" y="716" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#656d76">NOT COVERED</text>
+<text x="24" y="742" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#656d76">variable-size elements and fields (offsets)</text>
 <rect x="432.5" y="726.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
 <rect x="482.5" y="726.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
 <rect x="532.5" y="726.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
@@ -298,18 +316,29 @@
 <rect x="776.5" y="726.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
 <rect x="826.5" y="726.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
 <rect x="876.5" y="726.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
-<rect x="24" y="774" width="46" height="22" rx="4" fill="#1a7f37"/>
-<path d="M41.0 785.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="80" y="789" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#1f2328">done</text>
-<rect x="154" y="774" width="46" height="22" rx="4" fill="#bf8700"/>
-<path d="M170.0 785.0 h14" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
-<text x="210" y="789" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#1f2328">partial</text>
-<rect x="284.5" y="774.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
-<text x="340" y="789" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#1f2328">not covered</text>
-<text x="24" y="820" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#656d76" xml:space="preserve">asm: x86-64 procedure written in Lean (Kraken syntax) and emitted to asm/ssz.s</text>
-<text x="24" y="836" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#656d76" xml:space="preserve">proof: refinement of EthLib's Ssz specification proved in Lean, no sorry, standard axioms only</text>
-<text x="24" y="852" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#656d76" xml:space="preserve">test: outputs equal to EthLib on every vector of the differential test (CI, x86-64)</text>
-<text x="24" y="868" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#656d76" xml:space="preserve">partial proof, serialize: the copy is proved; that the bytes held in memory are the encoding is a hypothesis</text>
-<text x="24" y="884" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#656d76" xml:space="preserve">partial proof, hash_tree_root: the tree (ssz_merkleize) and the length mix-in are proved against EthLib;</text>
-<text x="24" y="900" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#656d76" xml:space="preserve">    laying the value out as nodes, and calling the procedures in order, is left to the caller</text>
+<text x="24" y="772" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#656d76">Union, progressive and compatible types</text>
+<rect x="432.5" y="756.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
+<rect x="482.5" y="756.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
+<rect x="532.5" y="756.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
+<rect x="604.5" y="756.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
+<rect x="654.5" y="756.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
+<rect x="704.5" y="756.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
+<rect x="776.5" y="756.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
+<rect x="826.5" y="756.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
+<rect x="876.5" y="756.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
+<rect x="24" y="804" width="46" height="22" rx="4" fill="#1a7f37"/>
+<path d="M41.0 815.0 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="80" y="819" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#1f2328">done</text>
+<rect x="154" y="804" width="46" height="22" rx="4" fill="#bf8700"/>
+<path d="M170.0 815.0 h14" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="210" y="819" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#1f2328">partial</text>
+<rect x="284.5" y="804.5" width="45" height="21" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="3 3"/>
+<text x="340" y="819" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#1f2328">not covered</text>
+<text x="24" y="850" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#656d76" xml:space="preserve">asm: x86-64 procedure written in Lean (Kraken syntax) and emitted to asm/ssz.s</text>
+<text x="24" y="866" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#656d76" xml:space="preserve">proof: refinement of EthLib's Ssz specification proved in Lean, no sorry, standard axioms only</text>
+<text x="24" y="882" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#656d76" xml:space="preserve">test: outputs equal to EthLib on every vector of the differential test (CI, x86-64)</text>
+<text x="24" y="898" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#656d76" xml:space="preserve">partial proof, serialize: the copy is proved; that the bytes held in memory are the encoding is a hypothesis</text>
+<text x="24" y="914" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#656d76" xml:space="preserve">partial proof, deserialize: the length check and the copy are proved; that every input of that length is valid is a hypothesis</text>
+<text x="24" y="930" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#656d76" xml:space="preserve">partial proof, hash_tree_root: the tree (ssz_merkleize) and the length mix-in are proved against EthLib;</text>
+<text x="24" y="946" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#656d76" xml:space="preserve">    laying the value out as nodes, and calling the procedures in order, is left to the caller</text>
 </svg>

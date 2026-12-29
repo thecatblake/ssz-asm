@@ -17,6 +17,7 @@ import SszAsm.Merkle.Region
 import SszAsm.Merkle.Proc
 import SszAsm.Merkle.Walk
 import SszAsm.Merkle.Spec
+import SszAsm.DeserializeBytes
 import SszAsm.Lib
 import SszAsm.Source
 import SszAsm.Axioms

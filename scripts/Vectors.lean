@@ -13,6 +13,7 @@ here by `EthLib.Serialization.Ssz` (`serialize`, `deserialize`, `hashTreeRoot`) 
     pair <64 bytes>      <expected sha256>
     copy  <type> <value> <expected encoding>
     mroot <type> <nodes> <capacity in nodes> <length to mix in, or -> <expected root>
+    dfix  <type> <input> <size of the type> <ok expected-value | err>
 
 `copy` and `mroot` are the types of any size.  The value of a `copy` line is the in-memory
 representation, built here without EthLib; the nodes of an `mroot` line are the bytes the
@@ -104,6 +105,18 @@ def emitAny (name : String) (desc : Ssz.Desc) (value : Ssz.Value) (repr : Option
   let mixed := match mix with | some n => toString n | none => "-"
   IO.println s!"mroot {name} {hex nodes} {capacity} {mixed} {okHex (Ssz.hashTreeRoot desc value)}"
 
+/-- Decoding a fixed-size type from inputs of the right and of wrong lengths. -/
+def emitFixed (name : String) (desc : Ssz.Desc) (size : Nat) (seed : UInt64) : IO UInt64 := do
+  let mut seed := seed
+  for len in [size, size, 0, size - 1, size + 1, size / 2, size + 7] do
+    let (input, s) := (randBytes len).run seed
+    seed := s
+    match Ssz.deserialize desc input with
+    | .ok value =>
+      IO.println s!"dfix {name} {hex input} {size} ok {okHex (Ssz.serialize desc value)}"
+    | .error _ => IO.println s!"dfix {name} {hex input} {size} err"
+  return seed
+
 def rootOf (desc : Ssz.Desc) (value : Ssz.Value) : ByteArray :=
   match Ssz.hashTreeRoot desc value with
   | .ok r => r
@@ -174,6 +187,13 @@ def anyTypes (seed : UInt64) : IO UInt64 := do
        (checkpointT, checkpointV (num (b.extract 0 8)) (b.extract 88 120))]
     let desc : Ssz.Desc := .container ["a", "b", "c", "d", "e"] (fields.map (·.1))
     let repr := b ++ b.extract 0 8 ++ b.extract 88 120
+    for n in [1, 4, 20, 31, 33, 48, 64, 96] do
+      seed ← emitFixed s!"bytevector{n}" (.byteVector n) n seed
+    seed ← emitFixed "uint128" (.uint 16) 16 seed
+    seed ← emitFixed "uint256" (.uint 32) 32 seed
+    seed ← emitFixed "vector_uint64_5" (.vector (.uint 8) 5) 40 seed
+    seed ← emitFixed "vector_bytes32_3" (.vector bytes32T 3) 96 seed
+    seed ← emitFixed "container5" desc 160 seed
     emitAny "container5" desc (.seq (fields.map (·.2))) (some repr)
       (cat (fields.map fun f => rootOf f.1 f.2)) 5 none
   return seed

@@ -43,6 +43,8 @@
 .type ssz_hash_tree_root_bytes32, @function
 .globl ssz_hash_tree_root_checkpoint
 .type ssz_hash_tree_root_checkpoint, @function
+.globl ssz_deserialize_bytes
+.type ssz_deserialize_bytes, @function
 .globl ssz_merkleize
 .type ssz_merkleize, @function
 .globl ssz_zero
@@ -898,6 +900,17 @@ movdqu %xmm7, (%rdi)
 punpcklqdq %xmm1, %xmm2
 pshufb %xmm11, %xmm2
 movdqu %xmm2, 16(%rdi)
+ret
+ssz_deserialize_bytes:
+cmpq %rcx, %rdx
+jne ssz_deserialize_bytes_bad
+subq $8, %rsp
+call ssz_serialize_bytes
+addq $8, %rsp
+movq $0, %rax
+ret
+ssz_deserialize_bytes_bad:
+movq $1, %rax
 ret
 ssz_merkleize:
 pushq %rbx

@@ -11,15 +11,15 @@ Ethereum の [SSZ](https://github.com/ethereum/consensus-specs/blob/master/ssz/s
 
 固定した型の集合について、型ごとに 1 手続きで `serialize`、`deserialize`、`hash_tree_root`
 (SHA 拡張命令による SHA-256 を含む)を実装しています。その上に、型に依存しない 3 つの手続き
-(コピー、任意個のノードの merkleization、2 ノードのハッシュ)があり、バイトベクタ・バイトリスト、
+(コピー、長さ検査つきコピー、任意個のノードの merkleization、2 ノードのハッシュ)があり、バイトベクタ・バイトリスト、
 `uint128`/`uint256`、ビットベクタ・ビットリスト、固定長の部品からなるベクタ・リスト・コンテナの
-`serialize` と `hash_tree_root` を与えます。各手続きは EthLib に対して証明され、
+`serialize` と `hash_tree_root`、および固定長の型の `deserialize` を与えます。各手続きは EthLib に対して証明され、
 [`asm/ssz.s`](asm/ssz.s) に出力され、テストベクタで EthLib と比較されます。どの型について何が証明済みで、
 何が呼び出し側に残っているかは、下の表と[対象](#対象)に書いてあります。
 
 ## 進捗
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/progress-dark.svg"><img src="docs/progress-light.svg" alt="進捗表。uint8, uint16, uint32, uint64, boolean, Bytes32, Checkpoint について、serialize・deserialize・hash_tree_root のそれぞれで、アセンブリ実装・refinement の証明・差分テストがすべて完了。2 ノードの SHA-256(mix_in_length を含む)と、有界木の merkleization も同様。任意サイズの型(ByteVector[N], uint128, uint256, ByteList[N], Bitvector[N], Bitlist[N], 固定長要素の Vector と List, 固定長フィールドのコンテナ)は、serialize と hash_tree_root のアセンブリと差分テストが完了。証明は、バイトベクタ・バイトリスト・幅の広い整数の serialize では完了、それ以外は部分的。deserialize は未対応。可変長の要素やフィールド、Union、progressive / compatible 系の型は対象外。"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/progress-dark.svg"><img src="docs/progress-light.svg" alt="進捗表。uint8, uint16, uint32, uint64, boolean, Bytes32, Checkpoint について、serialize・deserialize・hash_tree_root のそれぞれで、アセンブリ実装・refinement の証明・差分テストがすべて完了。2 ノードの SHA-256(mix_in_length を含む)と、有界木の merkleization も同様。任意サイズの型(ByteVector[N], uint128, uint256, ByteList[N], Bitvector[N], Bitlist[N], 固定長要素の Vector と List, 固定長フィールドのコンテナ)は、serialize と hash_tree_root のアセンブリと差分テストが完了。証明は、バイトベクタ・バイトリスト・幅の広い整数の serialize では完了、それ以外は部分的。deserialize は ByteVector[N]・uint128・uint256 で完了、固定長の部品からなるベクタとコンテナで部分的、リスト・ビットベクタ・ビットリストは未対応。可変長の要素やフィールド、Union、progressive / compatible 系の型は対象外。"></picture>
 
 - **asm**: 手続きを Lean の中で(Kraken の構文で)書き、`asm/ssz.s` に出力した
 - **proof**: EthLib の仕様への refinement を Lean で証明した(`sorry` なし、標準公理のみ)
@@ -35,11 +35,11 @@ flowchart LR
   asm["<b>asm/ssz.s</b><br/>GNU アセンブラのソース"]
   bin["x86-64 CPU 上の<br/>機械語"]
 
-  prog -- "33 個の定理(lake build が検査)<br/>sorry なし・標準公理のみ" --> spec
+  prog -- "37 個の定理(lake build が検査)<br/>sorry なし・標準公理のみ" --> spec
   sem -. "意味を与える" .-> prog
   prog -- "Kraken.X64.toATT で出力<br/>CI: バイト単位で一致・パースし直して一致" --> asm
   asm -- "as + ld(信頼する)" --> bin
-  bin -- "差分テスト: EthLib が計算した 1882 ベクタ" --> spec
+  bin -- "差分テスト: EthLib が計算した 2974 ベクタ" --> spec
 ```
 
 - **証明したこと**(上の実線): 各エントリポイントについて
@@ -93,11 +93,12 @@ SHA-256 は SHA 拡張命令(`sha256rnds2`, `sha256msg1`, `sha256msg2`)で、ち
 
 ### 任意サイズの型
 
-型に依存しない手続きが 3 つ(とゼロ埋め)あります。
+型に依存しない手続きが 4 つ(とゼロ埋め)あります。
 
 | 手続き | 証明した内容 | [`SszAsm/Lib.lean`](SszAsm/Lib.lean) の定理 |
 |---|---|---|
 | `size_t ssz_serialize_bytes(uint8_t *out, const uint8_t *in, size_t n)` | `n` バイトのコピー。`n` を返す。値がメモリ上でエンコードそのものとして保持されていれば、これが `Ssz.serialize` | `serialize_bytes`, `serialize_encoded`, `serialize_byteVector`, `serialize_byteList`, `serialize_uintN` |
+| `int ssz_deserialize_bytes(uint8_t *out, const uint8_t *in, size_t len, size_t size)` | `len = size` なら 0 を返して入力をコピーし、そうでなければ 1 を返して何も書かない。そのサイズの入力がすべて正しい固定長の型では、これが `Ssz.deserialize` | `deserialize_bytes`, `deserialize_fixed`, `deserialize_byteVector`, `deserialize_uintN` |
 | `void ssz_merkleize(uint8_t *work, size_t count, size_t depth)` | `count ≥ 1` 個のノード上の有界木のルート `Ssz.subtreeAt chunks depth 0`。`depth = depthFor capacity` のとき `Ssz.merkleizeBoundedUnchecked chunks (some capacity)` に等しい | `merkleize`, `merkleize_bounded`, `merkleize_empty` |
 | `void ssz_hash_pair(uint8_t out[32], const uint8_t in[64])` | `Ssz.mixIn root word`(リストのルートの最後の一手) | `hashPair_mixIn` |
 | `void ssz_zero(uint8_t *out, size_t n)` | `n` バイトのゼロ(最後のノードのパディング) | `zero` |
@@ -134,13 +135,21 @@ SHA-256 は SHA 拡張命令(`sha256rnds2`, `sha256msg1`, `sha256msg2`)で、ち
   [`test/difftest.c`](test/difftest.c) の `root_of_nodes` がこれを行い、データに触れるのは検証済みの手続きだけです。
   `serialize_encoded` と書いた行では、「メモリ上のバイト列が値の `Ssz.serialize` である」ことは定理の仮定であり、
   結論ではありません。
-- **未実装**: これらの型の `deserialize`。固定長の型の正しいエンコードは `ssz_serialize_bytes` で
-  コピーして戻せますが、不正な入力を拒否する検査(長さ、上限、ビットリストの区切りビット、
-  ビットベクタのパディングビット、boolean)はアセンブリにありません。
+- **`deserialize`**: `ssz_deserialize_bytes` は長さを検査してコピーします。`ByteVector[N]`
+  (`deserialize_byteVector`)と `uint128`/`uint256`(`deserialize_uintN`)については、これが
+  `Ssz.deserialize` であること(EthLib が受理するときに限り 0 を返して値を書き、それ以外は 1 を返して
+  何も書かない)を証明しています。`deserialize_fixed` は、well-formed な任意の固定長の型について、
+  「そのサイズの入力を EthLib がすべて受理する」という仮定 1 つのもとで同じことを証明します。
+  この仮定は整数とバイトベクタからなるベクタやコンテナでは成り立ち(`Vector[uint64, 5]`、
+  `Vector[Bytes32, 3]`、コンテナでテスト済み)ますが、型ごとには証明していません。
+  `boolean` やパディングビットのある `Bitvector` を含む型では成り立ちません。
+- **未実装**: 可変長の型(`ByteList`、`Bitlist`、`List`)と `Bitvector` の `deserialize`。
+  上限、区切りビット、パディングビット、要素数の検査はアセンブリにありません。
 
 ### 対象外(未対応)
 
-- 固定の 7 型以外の `deserialize`(上記)
+- `ByteList`・`Bitlist`・`List`・`Bitvector` の `deserialize`、および正しい長さでも不正なエンコードが
+  ありうる固定長の型(`boolean` を含むもの)の `deserialize`
 - ベクタ・リスト・コンテナの中の可変長のもの(オフセットを読み書きしない)
 - `Union`、および EthLib の `Desc` にある progressive / compatible 系の型
 - 型記述子で駆動する汎用コーデック(ノード、capacity、長さを mix in するかどうかは呼び出し側が決める)
@@ -174,7 +183,7 @@ SHA-256 は SHA 拡張命令(`sha256rnds2`, `sha256msg1`, `sha256msg2`)で、ち
    戻り番地がスタック上にある)、出力バッファ・入力・スタックが互いに重ならず所定のサイズであること、
    `bool` の引数が 0 か 1 であること、`ssz_hash_tree_root_checkpoint`・`ssz_hash_pair`・`ssz_merkleize` については
    CPU が SHA-NI・SSSE3・SSE4.1 を持つこと。`ssz_merkleize` では、作業バッファが 64 + 32·count + 32 バイトあり、
-   `count ≥ 1` で、戻り番地の下にスタックが 48 バイト空いていること。任意サイズの型では、ノードを並べて
+   `count ≥ 1` で、戻り番地の下にスタックが 48 バイト空いていること(`ssz_deserialize_bytes` では 16 バイト)。任意サイズの型では、ノードを並べて
    手続きを順に呼ぶのも呼び出し側です([任意サイズの型](#任意サイズの型))。この部分はテストのみで、証明していません。
 7. **テストハーネス**([`test/difftest.c`](test/difftest.c)、C コンパイラ、ベクタ生成器
    [`scripts/Vectors.lean`](scripts/Vectors.lean))。テストについてのみ。
@@ -194,9 +203,10 @@ CI([`.github/workflows/ci.yml`](.github/workflows/ci.yml))はこれらすべて�
 差分テストは、ランナーの CPU に SHA-NI があれば実機で、なければ `qemu-x86_64 -cpu max` で実行し、
 どちらで実行したかはログに出ます。
 
-テストは 1882 ケースです。固定の 7 型(754 ケース)では、`serialize` と `hash_tree_root` に境界値と乱数値、
+テストは 2974 ケースです。固定の 7 型(754 ケース)では、`serialize` と `hash_tree_root` に境界値と乱数値、
 `deserialize` に正しいエンコード・長さ 0 から 4 バイト超過までのすべての誤った長さ・(`boolean` では)不正なバイト、
-そして `ssz_hash_pair` の入力 48 個。任意サイズの型(1128 ケース)では、
+そして `ssz_hash_pair` の入力 48 個。任意サイズの型(2220 ケース)では、固定長のものの `deserialize`
+(正しい長さと 5 通りの誤った長さの入力)と、
 `ByteVector[1, 4, 20, 31, 33, 48, 64, 96]`、`uint128`、`uint256`、空から満杯までの `ByteList[100]`、
 `Bitvector[1 … 300]`、`Bitlist[300]`、`Vector[uint64, 5]`、`List[uint64, 10]`、`Vector[Bytes32, 3]`、
 `List[Checkpoint, 4]`、5 フィールドのコンテナの `serialize` と `hash_tree_root`。期待値は
@@ -215,15 +225,16 @@ docker run --rm -v "$PWD":/w -w /w debian:trixie-slim sh -c \
 
 | パス | 内容 |
 |---|---|
-| [`SszAsm/Lib.lean`](SszAsm/Lib.lean) | プログラム全体 `lib` と 33 個のトップレベル定理 |
+| [`SszAsm/Lib.lean`](SszAsm/Lib.lean) | プログラム全体 `lib` と 37 個のトップレベル定理 |
 | [`SszAsm/Axioms.lean`](SszAsm/Axioms.lean) | 公理監査(ビルドの一部) |
 | [`SszAsm/Serialize.lean`](SszAsm/Serialize.lean), [`Deserialize.lean`](SszAsm/Deserialize.lean), [`DeserializeSmall.lean`](SszAsm/DeserializeSmall.lean) | 基本型のコーデックとその証明 |
 | [`SszAsm/Copy.lean`](SszAsm/Copy.lean), [`CopyRoot.lean`](SszAsm/CopyRoot.lean) | ワード単位のコピー([`tools/gen_copy.py`](tools/gen_copy.py) が生成。他のファイルと同じく Lean が検査) |
 | [`SszAsm/RootLeaf.lean`](SszAsm/RootLeaf.lean), [`Root.lean`](SszAsm/Root.lean) | `hash_tree_root` |
 | [`SszAsm/Bytes.lean`](SszAsm/Bytes.lean), [`Zero.lean`](SszAsm/Zero.lean) | `ssz_serialize_bytes` と `ssz_zero`(バイト単位のループ) |
+| [`SszAsm/DeserializeBytes.lean`](SszAsm/DeserializeBytes.lean) | `ssz_deserialize_bytes`: 長さ検査のあとコピーを呼ぶ |
 | [`SszAsm/Merkle/`](SszAsm/Merkle) | `ssz_merkleize`: 手続きとそのループ(`Proc.lean`)、バッファ上の計算と EthLib の上向きの畳み込みとの対応(`Walk.lean`)、`Ssz.subtreeAt` に対する定理(`Spec.lean`)、1 つの領域内でのハッシュ(`Region.lean`) |
 | [`SszAsm/Call.lean`](SszAsm/Call.lean) | `CallSpec` を持つ手続きへの `call` の推論 |
-| [`SszAsm/Types.lean`](SszAsm/Types.lean) | バイトベクタとバイトリストのエンコード |
+| [`SszAsm/Types.lean`](SszAsm/Types.lean) | EthLib におけるバイトベクタ・バイトリスト・幅の広い整数のエンコードとデコード |
 | [`SszAsm/Sha/`](SszAsm/Sha) | SHA-NI による SHA-256: ラウンド、メッセージスケジュール、バイト順、64 バイトメッセージ |
 | [`SszAsm/Spec.lean`](SszAsm/Spec.lean), [`SpecRoot.lean`](SszAsm/SpecRoot.lean) | これらの型における EthLib の関数についての事実 |
 | [`asm/ssz.s`](asm/ssz.s) | アセンブリ([`scripts/Emit.lean`](scripts/Emit.lean) が生成) |

@@ -138,3 +138,19 @@ Every top-level theorem must depend on nothing but Lean's three standard axioms.
 /-- info: 'SszAsm.Lib.serialize_uintN' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms SszAsm.Lib.serialize_uintN
+
+/-- info: 'SszAsm.Lib.deserialize_bytes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SszAsm.Lib.deserialize_bytes
+
+/-- info: 'SszAsm.Lib.deserialize_fixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SszAsm.Lib.deserialize_fixed
+
+/-- info: 'SszAsm.Lib.deserialize_byteVector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SszAsm.Lib.deserialize_byteVector
+
+/-- info: 'SszAsm.Lib.deserialize_uintN' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SszAsm.Lib.deserialize_uintN

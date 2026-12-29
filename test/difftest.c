@@ -145,6 +145,20 @@ int main(int argc, char **argv) {
       unhex(w5, want);
       root_of_nodes(o, in, m, strtoull(w3, NULL, 10), mix, mix ? strtoull(w4, NULL, 10) : 0);
       if (!buf_ok(&out, want, 32)) fail(line, "root");
+    } else if (strcmp(op, "dfix") == 0) {
+      int k = sscanf(line, "%*s %*s %399s %399s %399s %399s", w2, w3, w4, w5);
+      if (k < 3) { fprintf(stderr, "bad dfix line\n"); return 2; }
+      size_t len = unhex(w2, in);
+      size_t size = strtoull(w3, NULL, 10);
+      int got = ssz_deserialize_bytes(o, in, len, size);
+      if (strcmp(w4, "ok") == 0) {
+        size_t m = k == 4 ? unhex(w5, want) : 0;
+        if (got != 0) fail(line, "rejected a valid encoding");
+        else if (m != size || !buf_ok(&out, want, m)) fail(line, "value");
+      } else {
+        if (got != 1) fail(line, "accepted an invalid encoding");
+        else if (!buf_ok(&out, want, 0)) fail(line, "wrote on failure");
+      }
     } else if (strcmp(op, "ser") == 0) {
       const struct type *t = find(w1);
       unhex(w2, in);

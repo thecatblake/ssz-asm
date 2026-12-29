@@ -5,6 +5,7 @@ import SszAsm.RootLeaf
 import SszAsm.Root
 import SszAsm.Merkle.Spec
 import SszAsm.Types
+import SszAsm.DeserializeBytes
 
 /-!
 # The library
@@ -43,7 +44,7 @@ def lib : Program :=
   Copy.ssz_deserialize_checkpoint ++
   RootLeaf.uint8 ++ RootLeaf.uint16 ++ RootLeaf.uint32 ++ RootLeaf.uint64 ++ RootLeaf.bool ++
   CopyRoot.ssz_hash_tree_root_bytes32 ++ Root.checkpoint ++
-  Merkle.merkleize ++ Zero.zero ++ Bytes.copy ++ Sha.hashPair
+  DeserializeBytes.deser ++ Merkle.merkleize ++ Zero.zero ++ Bytes.copy ++ Sha.hashPair
 
 /-- The entry points, exported as global symbols by `scripts/Emit.lean`. -/
 def entries : List String :=
@@ -54,7 +55,8 @@ def entries : List String :=
    "ssz_deserialize_checkpoint",
    "ssz_hash_tree_root_uint8", "ssz_hash_tree_root_uint16", "ssz_hash_tree_root_uint32",
    "ssz_hash_tree_root_uint64", "ssz_hash_tree_root_bool", "ssz_hash_tree_root_bytes32",
-   "ssz_hash_tree_root_checkpoint", "ssz_merkleize", "ssz_zero", "ssz_serialize_bytes",
+   "ssz_hash_tree_root_checkpoint", "ssz_deserialize_bytes", "ssz_merkleize", "ssz_zero",
+   "ssz_serialize_bytes",
    "ssz_hash_pair"]
 
 /-- Every entry point is a label of the library. -/
@@ -443,6 +445,107 @@ theorem serialize_uintN [WellFormedLayout lib] (width n : Nat)
     (fun _ ⟨hcall, hrdi, hrsi, hrdx, hdst, hfit⟩ =>
       ⟨hcall, hrdi, hrsi, hrdx, hdst, serialize_uint hfit⟩)
     (fun _ _ _ hret => hret)
+
+/-- `int ssz_deserialize_bytes(uint8_t *out, const uint8_t *in, size_t len, size_t size)`:
+returns 0 and copies the input when `len = size`; returns 1 and writes nothing otherwise. -/
+theorem deserialize_bytes [WellFormedLayout lib] (out inp : BitVec 64) (old src : List UInt8)
+    (size : Nat) (R : Mem 64 → Prop) (ra : Int64) :
+    CallSpec lib (some "ssz_deserialize_bytes") ra
+      (fun t =>
+        SysV.Call 16 (Eq (old.At out) ⋆ (Eq (src.At inp) ⋆ R)) ra t ∧
+        t.regs.rdi.toBitVec = out ∧ t.regs.rsi.toBitVec = inp ∧
+        t.regs.rdx.toNat = src.length ∧ t.regs.rcx.toNat = size ∧ old.length = size)
+      (fun t s =>
+        if src.length = size then
+          SysV.Ret 16 (Eq (src.At out) ⋆ (Eq (src.At inp) ⋆ R)) ra t s ∧ s.regs.rax.toNat = 0
+        else
+          SysV.Ret 16 (Eq (old.At out) ⋆ (Eq (src.At inp) ⋆ R)) ra t s ∧
+            s.regs.rax.toNat = 1) :=
+  CallSpec.of_slice (DeserializeBytes.deser_spec out inp old src size R ra)
+
+/-- Deserialization of a type of fixed size that accepts every input of that size, with the
+value held in memory as its encoding: `ssz_deserialize_bytes` returns 0 and writes the value
+exactly when `Ssz.deserialize` accepts the `len` input bytes; otherwise it returns 1 and
+leaves the output untouched. -/
+theorem deserialize_fixed [WellFormedLayout lib] (shape : Ssz.Desc) (size : Nat)
+    (legal : shape.wellFormed = .ok ()) (fixed : shape.fixedSize = some size)
+    (total : ∀ data : ByteArray, data.size = size → ∃ value, Ssz.deserialize shape data = .ok value)
+    (out inp : BitVec 64) (old : List UInt8) (data : ByteArray) (R : Mem 64 → Prop)
+    (ra : Int64) :
+    CallSpec lib (some "ssz_deserialize_bytes") ra
+      (fun t =>
+        SysV.Call 16 (Eq (old.At out) ⋆ (Eq (data.data.toList.At inp) ⋆ R)) ra t ∧
+        t.regs.rdi.toBitVec = out ∧ t.regs.rsi.toBitVec = inp ∧
+        t.regs.rdx.toNat = data.size ∧ t.regs.rcx.toNat = size ∧ old.length = size)
+      (fun t s =>
+        match Ssz.deserialize shape data with
+        | .ok value => ∃ bytes, Ssz.serialize shape value = .ok bytes ∧
+            SysV.Ret 16 (Eq (bytes.data.toList.At out) ⋆
+              (Eq (data.data.toList.At inp) ⋆ R)) ra t s ∧
+            s.regs.rax.toNat = 0
+        | .error _ =>
+            SysV.Ret 16 (Eq (old.At out) ⋆ (Eq (data.data.toList.At inp) ⋆ R)) ra t s ∧
+            s.regs.rax.toNat = 1) := by
+  have hlen : data.data.toList.length = data.size := Array.length_toList
+  refine callSpec_conseq (deserialize_bytes out inp old data.data.toList size R ra)
+    (fun _ ⟨hcall, hrdi, hrsi, hrdx, hrcx, hold⟩ => ⟨hcall, hrdi, hrsi, hlen ▸ hrdx, hrcx, hold⟩)
+    ?_
+  intro t s _ hp
+  rw [hlen] at hp
+  by_cases hsize : data.size = size
+  · rw [if_pos hsize] at hp
+    obtain ⟨value, hv⟩ := total data hsize
+    rw [hv]
+    exact ⟨data, (Ssz.serialize_iff_deserialize legal).mpr hv, hp⟩
+  · rw [if_neg hsize] at hp
+    obtain ⟨e, he⟩ := deserialize_error_of_size legal fixed hsize
+    rw [he]
+    exact hp
+
+/-- `ByteVector[n]`: `ssz_deserialize_bytes(out, in, len, n)` is `Ssz.deserialize`. -/
+theorem deserialize_byteVector [WellFormedLayout lib] (n : Nat) (h0 : 0 < n) (hn : n < 2 ^ 32)
+    (out inp : BitVec 64) (old : List UInt8) (data : ByteArray) (R : Mem 64 → Prop)
+    (ra : Int64) :
+    CallSpec lib (some "ssz_deserialize_bytes") ra
+      (fun t =>
+        SysV.Call 16 (Eq (old.At out) ⋆ (Eq (data.data.toList.At inp) ⋆ R)) ra t ∧
+        t.regs.rdi.toBitVec = out ∧ t.regs.rsi.toBitVec = inp ∧
+        t.regs.rdx.toNat = data.size ∧ t.regs.rcx.toNat = n ∧ old.length = n)
+      (fun t s =>
+        match Ssz.deserialize (.byteVector n) data with
+        | .ok value => ∃ bytes, Ssz.serialize (.byteVector n) value = .ok bytes ∧
+            SysV.Ret 16 (Eq (bytes.data.toList.At out) ⋆
+              (Eq (data.data.toList.At inp) ⋆ R)) ra t s ∧
+            s.regs.rax.toNat = 0
+        | .error _ =>
+            SysV.Ret 16 (Eq (old.At out) ⋆ (Eq (data.data.toList.At inp) ⋆ R)) ra t s ∧
+            s.regs.rax.toNat = 1) :=
+  deserialize_fixed (.byteVector n) n (byteVector_wellFormed h0) rfl
+    (fun _ h => ⟨_, _root_.SszAsm.deserialize_byteVector h0 hn h⟩) out inp old data R ra
+
+/-- `uint128` (`width = 16`) and `uint256` (`width = 32`), held as little-endian bytes:
+`ssz_deserialize_bytes(out, in, len, width)` is `Ssz.deserialize`. -/
+theorem deserialize_uintN [WellFormedLayout lib] (width : Nat) (hw : width = 16 ∨ width = 32)
+    (out inp : BitVec 64) (old : List UInt8) (data : ByteArray) (R : Mem 64 → Prop)
+    (ra : Int64) :
+    CallSpec lib (some "ssz_deserialize_bytes") ra
+      (fun t =>
+        SysV.Call 16 (Eq (old.At out) ⋆ (Eq (data.data.toList.At inp) ⋆ R)) ra t ∧
+        t.regs.rdi.toBitVec = out ∧ t.regs.rsi.toBitVec = inp ∧
+        t.regs.rdx.toNat = data.size ∧ t.regs.rcx.toNat = width ∧ old.length = width)
+      (fun t s =>
+        match Ssz.deserialize (.uint width) data with
+        | .ok value => ∃ bytes, Ssz.serialize (.uint width) value = .ok bytes ∧
+            SysV.Ret 16 (Eq (bytes.data.toList.At out) ⋆
+              (Eq (data.data.toList.At inp) ⋆ R)) ra t s ∧
+            s.regs.rax.toNat = 0
+        | .error _ =>
+            SysV.Ret 16 (Eq (old.At out) ⋆ (Eq (data.data.toList.At inp) ⋆ R)) ra t s ∧
+            s.regs.rax.toNat = 1) :=
+  deserialize_fixed (.uint width) width (uint_wellFormed hw) rfl
+    (fun _ h => by
+      obtain ⟨n, _, hd, _⟩ := _root_.SszAsm.deserialize_uintN (uint_wellFormed hw) h
+      exact ⟨_, hd⟩) out inp old data R ra
 
 /-- `void ssz_zero(uint8_t *out, size_t n)`: `n` zero bytes, the padding of the last node. -/
 theorem zero [WellFormedLayout lib] (out : BitVec 64) (dst : List UInt8) (n : Nat)

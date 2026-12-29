@@ -18,13 +18,14 @@ FIXED = [(name, FULL) for name in
 SHA = [("SHA-256 of two nodes, mix_in_length  (ssz_hash_pair)", "--- --- DDD"),
        ("merkleize: root of a bounded tree  (ssz_merkleize)", "--- --- DDD")]
 # Types of any size, through ssz_serialize_bytes / ssz_merkleize / ssz_hash_pair.
-ANY = [("ByteVector[N]  (Bytes4, Bytes20, Bytes48, Bytes96, …)", "DDD --- DPD"),
-       ("uint128, uint256", "DDD --- DPD"),
+ANY = [("ByteVector[N]  (Bytes4, Bytes20, Bytes48, Bytes96, …)", "DDD DDD DPD"),
+       ("uint128, uint256", "DDD DDD DPD"),
        ("ByteList[N]", "DDD --- DPD"),
        ("Bitvector[N]", "DPD --- DPD"),
        ("Bitlist[N]", "DPD --- DPD"),
-       ("Vector[T, N], List[T, N]  (fixed-size T)", "DPD --- DPD"),
-       ("Container of fixed-size fields", "DPD --- DPD")]
+       ("Vector[T, N]  (fixed-size T)", "DPD DPD DPD"),
+       ("List[T, N]  (fixed-size T)", "DPD --- DPD"),
+       ("Container of fixed-size fields", "DPD DPD DPD")]
 NONE = [("variable-size elements and fields (offsets)", "--- --- ---"),
         ("Union, progressive and compatible types", "--- --- ---")]
 
@@ -46,6 +47,7 @@ LEGEND = [
     "proof: refinement of EthLib's Ssz specification proved in Lean, no sorry, standard axioms only",
     "test: outputs equal to EthLib on every vector of the differential test (CI, x86-64)",
     "partial proof, serialize: the copy is proved; that the bytes held in memory are the encoding is a hypothesis",
+    "partial proof, deserialize: the length check and the copy are proved; that every input of that length is valid is a hypothesis",
     "partial proof, hash_tree_root: the tree (ssz_merkleize) and the length mix-in are proved against EthLib;",
     "    laying the value out as nodes, and calling the procedures in order, is left to the caller",
 ]
@@ -110,7 +112,7 @@ def draw(theme):
                 box(cell_x(i, j), y, state)
         y += ROW
     y = group("BUILDING BLOCKS", SHA, y)
-    y = group("TYPES OF ANY SIZE  (ssz_serialize_bytes, ssz_merkleize, ssz_hash_pair)", ANY, y)
+    y = group("TYPES OF ANY SIZE  (ssz_serialize_bytes, ssz_deserialize_bytes, ssz_merkleize, ssz_hash_pair)", ANY, y)
     y = group("NOT COVERED", NONE, y, mute=True)
     y += 12
     for k, (state, label) in enumerate([("D", "done"), ("P", "partial"), ("-", "not covered")]):

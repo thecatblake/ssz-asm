@@ -60,6 +60,10 @@ void ssz_hash_pair(uint8_t out[32], const uint8_t in[64]);
  * work holds 64 scratch bytes, the count nodes of 32 bytes, and 32 more bytes; the root is
  * left at work + 64 and the rest of work is overwritten.  Needs SHA-NI, SSSE3 and SSE4.1. */
 size_t ssz_serialize_bytes(uint8_t *out, const uint8_t *in, size_t n);
+/* Deserialization of a fixed-size value held as its encoding (a byte vector, uint128/uint256,
+ * a vector or container of such parts): returns 0 and copies the len input bytes to out if
+ * len == size; returns 1 and leaves out untouched otherwise. */
+int ssz_deserialize_bytes(uint8_t *out, const uint8_t *in, size_t len, size_t size);
 void ssz_zero(uint8_t *out, size_t n);
 void ssz_merkleize(uint8_t *work, size_t count, size_t depth);
 

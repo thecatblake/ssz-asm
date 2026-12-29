@@ -29,3 +29,42 @@ theorem serialize_byteList {limit : Nat} {data : ByteArray} (h : data.size ≤ l
   try rfl
 
 end SszAsm
+
+namespace SszAsm
+
+/-! ## Decoding -/
+
+theorem byteVector_wellFormed {n : Nat} (h : 0 < n) :
+    (Ssz.Desc.byteVector n).wellFormed = .ok () := by
+  simp [Ssz.Desc.wellFormed]
+  try omega
+
+theorem uint_wellFormed {w : Nat} (h : w = 16 ∨ w = 32) :
+    (Ssz.Desc.uint w).wellFormed = .ok () := by
+  rcases h with rfl | rfl <;> rfl
+
+/-- A byte vector accepts every input of its length, as itself. -/
+theorem deserialize_byteVector {n : Nat} {data : ByteArray} (h0 : 0 < n) (hn : n < 2 ^ 32)
+    (h : data.size = n) : Ssz.deserialize (.byteVector n) data = .ok (.bytes data) :=
+  Ssz.roundTrip_of_encoding (byteVector_wellFormed h0) (serialize_byteVector h hn)
+
+/-- An unsigned integer of any width accepts every input of its width, as the number whose
+little-endian bytes they are. -/
+theorem deserialize_uintN {w : Nat} {data : ByteArray} (hw : (Ssz.Desc.uint w).wellFormed = .ok ())
+    (h : data.size = w) :
+    ∃ n, n < 2 ^ (8 * w) ∧ Ssz.deserialize (.uint w) data = .ok (.uint n) ∧
+      Ssz.uintBytes w n = data := by
+  have hl : data.data.toList.length = w := by rw [Array.length_toList]; exact h
+  have hlt : Nat.ofBytes data.data.toList < 2 ^ (8 * w) := by
+    have := natOfBytes_lt data.data.toList; rw [hl] at this
+    rw [Nat.pow_mul]; exact this
+  have henc : Ssz.uintBytes w (Nat.ofBytes data.data.toList) = data := by
+    apply ByteArray.ext
+    apply Array.ext'
+    rw [← natToBytes_eq_uintBytes, Nat.toBytes_ofBytes w _ (by omega),
+      List.take_of_length_le (by omega)]
+  refine ⟨Nat.ofBytes data.data.toList, hlt, ?_, henc⟩
+  apply Ssz.roundTrip_of_encoding hw
+  rw [serialize_uint hlt, henc]
+
+end SszAsm

@@ -12,8 +12,9 @@ in x86-64 assembly, written inside Lean and proved to refine the SSZ specificati
 
 `serialize`, `deserialize` and `hash_tree_root` (including SHA-256, with the SHA extensions)
 are implemented for a fixed set of types, one procedure per type. On top of them, three
-procedures that are not tied to a type — a copy, merkleization of any number of nodes, and
-the hash of two nodes — give `serialize` and `hash_tree_root` for byte vectors and lists,
+procedures that are not tied to a type — a copy, a length-checked copy, merkleization of any
+number of nodes, and the hash of two nodes — give `serialize`, `hash_tree_root` and, for
+fixed-size types, `deserialize` for byte vectors and lists,
 `uint128`/`uint256`, bitvectors and bitlists, vectors, lists and containers of fixed-size
 parts. Every procedure is proved correct against EthLib, printed to
 [`asm/ssz.s`](asm/ssz.s), and compared with EthLib on test vectors. What is proved for which
@@ -21,7 +22,7 @@ type, and what is left to the caller, is in the matrix below and under [Scope](#
 
 ## Progress
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/progress-dark.svg"><img src="docs/progress-light.svg" alt="Progress matrix. For uint8, uint16, uint32, uint64, boolean, Bytes32 and Checkpoint, each of serialize, deserialize and hash_tree_root has its assembly written, its refinement proved and its differential test passing; so do SHA-256 of two nodes (with mix_in_length) and merkleization of a bounded tree. For the types of any size — ByteVector[N], uint128, uint256, ByteList[N], Bitvector[N], Bitlist[N], Vector and List of fixed-size elements, containers of fixed-size fields — serialize and hash_tree_root have assembly and pass the differential test; the proof is complete for serialize of byte vectors, byte lists and wide integers and partial elsewhere; deserialize is not covered. Not covered at all: variable-size elements and fields, unions, progressive and compatible types."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/progress-dark.svg"><img src="docs/progress-light.svg" alt="Progress matrix. For uint8, uint16, uint32, uint64, boolean, Bytes32 and Checkpoint, each of serialize, deserialize and hash_tree_root has its assembly written, its refinement proved and its differential test passing; so do SHA-256 of two nodes (with mix_in_length) and merkleization of a bounded tree. For the types of any size — ByteVector[N], uint128, uint256, ByteList[N], Bitvector[N], Bitlist[N], Vector and List of fixed-size elements, containers of fixed-size fields — serialize and hash_tree_root have assembly and pass the differential test; the proof is complete for serialize of byte vectors, byte lists and wide integers and partial elsewhere. deserialize is done for ByteVector[N], uint128 and uint256, partial for vectors and containers of fixed-size parts, and not covered for lists, bitvectors and bitlists. Not covered at all: variable-size elements and fields, unions, progressive and compatible types."></picture>
 
 ## How it fits together
 
@@ -33,11 +34,11 @@ flowchart LR
   asm["<b>asm/ssz.s</b><br/>GNU assembler source"]
   bin["machine code<br/>on an x86-64 CPU"]
 
-  prog -- "33 theorems, checked by lake build<br/>no sorry, standard axioms only" --> spec
+  prog -- "37 theorems, checked by lake build<br/>no sorry, standard axioms only" --> spec
   sem -. "gives meaning to" .-> prog
   prog -- "printed by Kraken.X64.toATT<br/>CI: byte-identical and parses back" --> asm
   asm -- "as + ld (trusted)" --> bin
-  bin -- "differential test: 1882 vectors computed by EthLib" --> spec
+  bin -- "differential test: 2974 vectors computed by EthLib" --> spec
 ```
 
 - **Proved** (solid arrow at the top): for every entry point, a theorem
@@ -93,11 +94,12 @@ only message length SSZ merkleization of these types uses.
 
 ### Types of any size
 
-Three procedures are not tied to one type.
+Four procedures are not tied to one type.
 
 | procedure | proved to compute | theorem in [`SszAsm/Lib.lean`](SszAsm/Lib.lean) |
 |---|---|---|
 | `size_t ssz_serialize_bytes(uint8_t *out, const uint8_t *in, size_t n)` | a copy of `n` bytes; returns `n`. With the value held in memory as its encoding, this is `Ssz.serialize` | `serialize_bytes`, `serialize_encoded`, `serialize_byteVector`, `serialize_byteList`, `serialize_uintN` |
+| `int ssz_deserialize_bytes(uint8_t *out, const uint8_t *in, size_t len, size_t size)` | returns 0 and copies the input when `len = size`; returns 1 and writes nothing otherwise. For a fixed-size type all of whose inputs of that size are valid, this is `Ssz.deserialize` | `deserialize_bytes`, `deserialize_fixed`, `deserialize_byteVector`, `deserialize_uintN` |
 | `void ssz_merkleize(uint8_t *work, size_t count, size_t depth)` | the root of the bounded tree over `count ≥ 1` nodes: `Ssz.subtreeAt chunks depth 0`, which is `Ssz.merkleizeBoundedUnchecked chunks (some capacity)` for `depth = depthFor capacity` | `merkleize`, `merkleize_bounded`, `merkleize_empty` |
 | `void ssz_hash_pair(uint8_t out[32], const uint8_t in[64])` | `Ssz.mixIn root word`, the last step of the root of a list | `hashPair_mixIn` |
 | `void ssz_zero(uint8_t *out, size_t n)` | `n` zero bytes (the padding of the last node) | `zero` |
@@ -137,14 +139,22 @@ What is and is not proved here:
   this in `root_of_nodes`, using only the verified procedures to touch the data. For the rows
   marked `serialize_encoded`, that the bytes in memory are `Ssz.serialize` of the value is a
   hypothesis of the theorem, not a conclusion.
-- **Not implemented**: `deserialize` for these types. A valid encoding of a fixed-size type
-  can be copied back with `ssz_serialize_bytes`, but the checks that reject invalid input
-  (length, limit, the delimiter bit of a bitlist, padding bits of a bitvector, booleans) are
-  not in the assembly.
+- **`deserialize`**: `ssz_deserialize_bytes` checks the length and copies. It is proved to be
+  `Ssz.deserialize` — 0 and the value exactly when EthLib accepts, 1 and nothing written
+  otherwise — for `ByteVector[N]` (`deserialize_byteVector`) and `uint128`/`uint256`
+  (`deserialize_uintN`). `deserialize_fixed` proves the same for any well-formed type of fixed
+  size under one hypothesis: that EthLib accepts every input of that size. That holds for
+  vectors and containers built from integers and byte vectors (and is tested for
+  `Vector[uint64, 5]`, `Vector[Bytes32, 3]` and a container), but it is not proved here per
+  type, and it is false for a type containing a `boolean` or a `Bitvector` with padding bits.
+- **Not implemented**: `deserialize` for types of variable size — `ByteList`, `Bitlist`,
+  `List` — and for `Bitvector`: the limit, the delimiter bit, padding bits and element counts
+  are not checked in the assembly.
 
 ### Not covered
 
-- `deserialize` for every type other than the seven fixed ones (see above).
+- `deserialize` of `ByteList`, `Bitlist`, `List` and `Bitvector`, and of fixed-size types
+  with invalid encodings of the right length (those containing a `boolean`).
 - Anything of variable size inside a vector, list or container: no offsets are written or read.
 - `Union`, and the progressive / compatible types of EthLib's `Desc`.
 - A generic codec driven by a type descriptor: the caller chooses the nodes, the capacity and
@@ -186,7 +196,7 @@ here.
    stated sizes; for `bool`, the argument is 0 or 1; the CPU supports SHA-NI, SSSE3 and SSE4.1
    for `ssz_hash_tree_root_checkpoint`, `ssz_hash_pair` and `ssz_merkleize`. For
    `ssz_merkleize`: the work buffer holds 64 + 32·count + 32 bytes, `count ≥ 1`, and 48 bytes
-   of stack below the return address are free. For the types of any size, the caller also
+   of stack below the return address are free (16 bytes for `ssz_deserialize_bytes`). For the types of any size, the caller also
    lays out the nodes and calls the procedures in order
    ([Types of any size](#types-of-any-size)): that part is tested, not proved.
 7. **The test harness** ([`test/difftest.c`](test/difftest.c), the C compiler, and the vector
@@ -207,10 +217,11 @@ CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs all of it on an
 runner. The differential test runs natively when the runner's CPU has SHA-NI and under
 `qemu-x86_64 -cpu max` otherwise; the log says which.
 
-The test covers 1882 cases. For the seven fixed types (754 cases): boundary values and
+The test covers 2974 cases. For the seven fixed types (754 cases): boundary values and
 random values for `serialize` and `hash_tree_root`; valid encodings, every wrong length from 0
 to four bytes too long, and (for `boolean`) invalid bytes for `deserialize`; and 48 inputs of
-`ssz_hash_pair`. For the types of any size (1128 cases): `serialize` and `hash_tree_root` of
+`ssz_hash_pair`. For the types of any size (2220 cases): `deserialize` of the fixed-size ones
+on inputs of the right length and of five wrong lengths, and `serialize` and `hash_tree_root` of
 `ByteVector[1, 4, 20, 31, 33, 48, 64, 96]`, `uint128`, `uint256`, `ByteList[100]` from empty
 to full, `Bitvector[1 … 300]`, `Bitlist[300]`, `Vector[uint64, 5]`, `List[uint64, 10]`,
 `Vector[Bytes32, 3]`, `List[Checkpoint, 4]` and a container of five fields; the expected
@@ -230,15 +241,16 @@ docker run --rm -v "$PWD":/w -w /w debian:trixie-slim sh -c \
 
 | path | contents |
 |---|---|
-| [`SszAsm/Lib.lean`](SszAsm/Lib.lean) | the whole program `lib` and the 33 top-level theorems |
+| [`SszAsm/Lib.lean`](SszAsm/Lib.lean) | the whole program `lib` and the 37 top-level theorems |
 | [`SszAsm/Axioms.lean`](SszAsm/Axioms.lean) | axiom audit, part of the build |
 | [`SszAsm/Serialize.lean`](SszAsm/Serialize.lean), [`Deserialize.lean`](SszAsm/Deserialize.lean), [`DeserializeSmall.lean`](SszAsm/DeserializeSmall.lean) | codecs of the basic types and their proofs |
 | [`SszAsm/Copy.lean`](SszAsm/Copy.lean), [`CopyRoot.lean`](SszAsm/CopyRoot.lean) | word copies (generated by [`tools/gen_copy.py`](tools/gen_copy.py), checked by Lean like any other file) |
 | [`SszAsm/RootLeaf.lean`](SszAsm/RootLeaf.lean), [`Root.lean`](SszAsm/Root.lean) | `hash_tree_root` |
 | [`SszAsm/Bytes.lean`](SszAsm/Bytes.lean), [`Zero.lean`](SszAsm/Zero.lean) | `ssz_serialize_bytes` and `ssz_zero`: byte loops |
+| [`SszAsm/DeserializeBytes.lean`](SszAsm/DeserializeBytes.lean) | `ssz_deserialize_bytes`: length check, then a call to the copy |
 | [`SszAsm/Merkle/`](SszAsm/Merkle) | `ssz_merkleize`: the procedure and its loops (`Proc.lean`), what it computes on the buffer against EthLib's upward walk (`Walk.lean`), the theorem against `Ssz.subtreeAt` (`Spec.lean`); hashing inside one region (`Region.lean`) |
 | [`SszAsm/Call.lean`](SszAsm/Call.lean) | reasoning about a `call` to a procedure that has a `CallSpec` |
-| [`SszAsm/Types.lean`](SszAsm/Types.lean) | encodings of byte vectors and byte lists |
+| [`SszAsm/Types.lean`](SszAsm/Types.lean) | encoding and decoding of byte vectors, byte lists and wide integers in EthLib |
 | [`SszAsm/Sha/`](SszAsm/Sha) | SHA-256 with SHA-NI: rounds, message schedule, byte order, the 64-byte message |
 | [`SszAsm/Spec.lean`](SszAsm/Spec.lean), [`SpecRoot.lean`](SszAsm/SpecRoot.lean) | facts about EthLib's functions at these types |
 | [`asm/ssz.s`](asm/ssz.s) | the assembly, generated by [`scripts/Emit.lean`](scripts/Emit.lean) |
