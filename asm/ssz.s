@@ -1041,6 +1041,17 @@ popq %r12
 popq %rbx
 ret
 ssz_zero:
+movq %rsi, %rcx
+shrq $3, %rcx
+andq $7, %rsi
+subq $0, %rcx
+je ssz_zero_tail
+ssz_zero_words:
+movq $0, (%rdi)
+addq $8, %rdi
+subq $1, %rcx
+jne ssz_zero_words
+ssz_zero_tail:
 subq $0, %rsi
 je ssz_zero_done
 ssz_zero_loop:
@@ -1052,6 +1063,19 @@ ssz_zero_done:
 ret
 ssz_serialize_bytes:
 movq %rdx, %rax
+movq %rdx, %r8
+shrq $3, %r8
+andq $7, %rdx
+subq $0, %r8
+je ssz_copy_tail
+ssz_copy_words:
+movq (%rsi), %rcx
+movq %rcx, (%rdi)
+addq $8, %rsi
+addq $8, %rdi
+subq $1, %r8
+jne ssz_copy_words
+ssz_copy_tail:
 subq $0, %rdx
 je ssz_copy_done
 ssz_copy_loop:
