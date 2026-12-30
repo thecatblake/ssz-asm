@@ -1,0 +1,35 @@
+name: bench
+
+# Times this library next to bitminetech/asm-ssz, lambdaclass/libssz and ralexstokes/ssz-rs
+# on the runner's CPU. Not part of the checks: run it by hand, or push to the bench branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: [bench]
+
+jobs:
+  bench:
+    name: speed next to three other libraries
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Machine
+        run: |
+          lscpu | grep -E "Model name|^CPU\(s\)|Thread|MHz|L1d|L2|L3"
+          lscpu | grep -o -w -E "sha_ni|avx2|avx512f|avx512bw" | sort -u | tr '\n' ' '; echo
+          rustc --version; clang --version | head -1
+      - name: Assemble the two assembly libraries
+        run: bench/native.sh bench/target/native
+      - name: Build
+        working-directory: bench
+        run: SSZ_BENCH_NATIVE=$PWD/target/native cargo build --release --locked
+      - name: Run 1
+        working-directory: bench
+        run: taskset -c 0 target/release/ssz-asm-bench | tee run1.txt
+      - name: Run 2
+        working-directory: bench
+        run: taskset -c 0 target/release/ssz-asm-bench | tee run2.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bench-results
+          path: bench/run*.txt

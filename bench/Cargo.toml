@@ -1,0 +1,19 @@
+[package]
+name = "ssz-asm-bench"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+libssz = { git = "https://github.com/lambdaclass/libssz", rev = "cd94528d3d91270664fabe01b62bc2dc39b649e0" }
+libssz-types = { git = "https://github.com/lambdaclass/libssz", rev = "cd94528d3d91270664fabe01b62bc2dc39b649e0" }
+libssz-merkle = { git = "https://github.com/lambdaclass/libssz", rev = "cd94528d3d91270664fabe01b62bc2dc39b649e0" }
+libssz-derive = { git = "https://github.com/lambdaclass/libssz", rev = "cd94528d3d91270664fabe01b62bc2dc39b649e0" }
+ssz_rs = { git = "https://github.com/ralexstokes/ssz-rs", rev = "ec3073e2273b4d0873fcb6df68ff4eff79588e92" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
